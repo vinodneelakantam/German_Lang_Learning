@@ -1,31 +1,21 @@
-# English <-> German Trainer
+# SprichDeutsch - English <-> German Trainer
 
-An interactive browser-based trainer for listening, pronunciation, and practical German used in daily life.
+A browser-based German learning app focused on listening, pronunciation, and everyday conversation practice.
 
 Live site:
 https://vinodneelakantam.github.io/German_Lang_Learning/
 
-## What is Included
+## Current Contents
 
-1. Listening chapters split into focused pages (01 to 07)
-2. Grammar chapter for present-tense word conjugation (Chapter 08)
-3. Click-to-speak vocabulary and sentence playback
-4. Role-play scenarios for real-world conversations
+The repository currently includes:
 
-## Main Features
+1. Home chapter selector page
+2. 8 listening chapters (`Listening/chapter-01` to `Listening/chapter-08`)
+3. 2 grammar chapters (`Grammar/chapter-08-word-conjugation.html` and `Grammar/chapter-09-articles-der-die-das.html`)
+4. Shared playback engine in `assets/chapter.js`
+5. Shared styling in `assets/app.css`
 
-1. Two-column English and German listening tables
-2. Click any cell to hear speech synthesis
-3. Top bar playback controls: Play/Resume, Pause, Stop
-4. Speed control: Slow, Normal, Fast
-5. Auto-Play-Next topics toggle
-6. Role-play playback for scenario-based practice
-
-## Listening Chapter Flow
-
-Listening pages are designed for continuous practice.
-
-If Auto-Play-Next is enabled and you start in Listening 01, playback can continue across listening chapters in order:
+## Listening Chapters
 
 1. Listening 01: Core Basics
 2. Listening 02: Airport and Conversations
@@ -34,47 +24,76 @@ If Auto-Play-Next is enabled and you start in Listening 01, playback can continu
 5. Listening 05: Health and Medical
 6. Listening 06: Transport and Commuting
 7. Listening 07: Role Play Scenarios
+8. Listening 08: German to German Basics (German-only role play topics)
 
-This allows one long listening run without manually restarting chapter playback each time.
+## Grammar Chapters
 
-## Grammar
+1. Grammar 08: Word Conjugation (Present Tense)
+2. Grammar 09: der die das (Article + Noun)
 
-Grammar chapter available:
+This grammar page includes:
 
-1. Grammar 08: Word Conjugation in the Present Tense
-
-Current grammar chapter covers:
-
-1. Regular verb ending pattern
+1. Core regular verb endings
 2. Pronoun-to-ending mapping
-3. Important spelling adjustments
-4. High-frequency verb forms
-5. Stem-changing and irregular essentials
-6. Quick self-check exercises
+3. Key early spelling rules
+4. High-frequency verb conjugation tables
+5. Quick practice exercises with answer key
 
-## Role Play Scenarios
+Grammar 09 includes:
 
-Included practical scenarios:
+1. Core article + noun method
+2. Pattern hints by noun endings
+3. High-frequency noun sets for der/die/das
+4. Sentence frames for everyday speaking
+5. Practice drill with answer key
 
-1. Supermarket Shopping
-2. Agentur fuer Arbeit
-3. Immigration Office Visit
-4. Tourist Information Center
-5. Doctor and Pharmacy
-6. Landlord and Apartment Repair
+## Playback and Practice Features
 
-## How to Use
+1. Click-to-speak rows/cells using browser Web Speech API (speech synthesis)
+2. Playback controls: Play/Resume, Pause, Stop
+3. Speed control: Slow (0.5), Normal (1.0), Fast (1.5)
+4. Auto-Play-Next topics within a chapter
+5. Cross-chapter continuous playback for listening chapters (01 to 08) when autoplay is enabled
+6. Role-play mode with speaker-based voice selection (for configured chapters)
 
-1. Open the project in a modern browser (Chrome or Edge recommended).
-2. Open the home page and choose a listening or grammar chapter.
-3. In listening chapters, keep Auto-Play-Next enabled for continuous chapter playback.
-4. Use Play/Resume, Pause, Stop, and speed controls as needed.
+## How Playback Progression Works
+
+If Auto-Play-Next is enabled and you start from an earlier listening chapter, the app can continue automatically through later listening chapters in sequence without restarting manually.
+
+## Project Structure
+
+```
+.
+|- index.html
+|- README.md
+|- assets/
+|  |- app.css
+|  |- chapter.js
+|- Grammar/
+|  |- chapter-08-word-conjugation.html
+|  |- chapter-09-articles-der-die-das.html
+|- Listening/
+	|- chapter-01-core-basics.html
+	|- chapter-02-airport-and-conversations.html
+	|- chapter-03-housing-and-utilities.html
+	|- chapter-04-work-and-jobs.html
+	|- chapter-05-health-and-medical.html
+	|- chapter-06-transport-and-commuting.html
+	|- chapter-07-role-play-scenarios.html
+	|- chapter-08-german-only-topics.html
+```
+
+## Run Locally
 
 No build step or server is required.
 
-## Local Setup
-
 1. Clone the repository:
+
+	```bash
 	git clone https://github.com/vinodneelakantam/German_Lang_Learning.git
-2. Open index.html in your browser.
+	```
+
+2. Open `index.html` in a modern browser.
+
+For best speech synthesis voice availability, use an up-to-date Chrome or Edge browser.
 
