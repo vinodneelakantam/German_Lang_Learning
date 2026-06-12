@@ -12,8 +12,9 @@ The repository currently includes:
 1. Home chapter selector page: index.html
 2. 8 listening chapters: Listening/chapter-01 to Listening/chapter-08
 3. 2 grammar chapters: Grammar/chapter-08 and Grammar/chapter-09
-4. Shared playback and rendering engine: assets/chapter.js
-5. Shared styling: assets/app.css
+4. Interview intro resume chapter hub: Germ_Intro_Resume/index.html
+5. Shared playback and rendering engine: assets/chapter.js
+6. Shared styling: assets/app.css
 
 ## Listening Chapters
 
@@ -79,6 +80,25 @@ Supported URL parameters:
 |- assets/
 |  |- app.css
 |  |- chapter.js
+|- Germ_Intro_Resume/
+|  |- index.html
+|  |- chapter-intro.html
+|  |- chapter-company-qa.html
+|  |- chapter-experience.html
+|  |- chapter-regular-verbs.html
+|  |- chapter-irregular-verbs.html
+|  |- chapter-modal-verbs.html
+|  |- chapter-doppelkonnektoren-qa.html
+|  |- chapter-family-relations.html
+|  |- app.js
+|  |- voice-playback.js
+|  |- styles.css
+|  |- data/
+|     |- regular-verbs.json
+|     |- irregular-verbs.json
+|     |- modal-verbs.json
+|     |- doppelkonnektoren-qa.json
+|     |- family-relations.json
 |- Grammar/
 |  |- chapter-08-word-conjugation.html
 |  |- chapter-09-articles-der-die-das.html

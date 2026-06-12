@@ -1,0 +1,602 @@
+[
+  {
+    "no": 1,
+    "infinitive": "arbeiten",
+    "english": "to work",
+    "ichPresent": "ich arbeite"
+  },
+  {
+    "no": 2,
+    "infinitive": "machen",
+    "english": "to do/make",
+    "ichPresent": "ich mache"
+  },
+  {
+    "no": 3,
+    "infinitive": "lernen",
+    "english": "to learn",
+    "ichPresent": "ich lerne"
+  },
+  {
+    "no": 4,
+    "infinitive": "spielen",
+    "english": "to play",
+    "ichPresent": "ich spiele"
+  },
+  {
+    "no": 5,
+    "infinitive": "wohnen",
+    "english": "to live/reside",
+    "ichPresent": "ich wohne"
+  },
+  {
+    "no": 6,
+    "infinitive": "leben",
+    "english": "to live",
+    "ichPresent": "ich lebe"
+  },
+  {
+    "no": 7,
+    "infinitive": "fragen",
+    "english": "to ask",
+    "ichPresent": "ich frage"
+  },
+  {
+    "no": 8,
+    "infinitive": "sagen",
+    "english": "to say",
+    "ichPresent": "ich sage"
+  },
+  {
+    "no": 9,
+    "infinitive": "hoeren",
+    "english": "to hear",
+    "ichPresent": "ich hoere"
+  },
+  {
+    "no": 10,
+    "infinitive": "kaufen",
+    "english": "to buy",
+    "ichPresent": "ich kaufe"
+  },
+  {
+    "no": 11,
+    "infinitive": "verkaufen",
+    "english": "to sell",
+    "ichPresent": "ich verkaufe"
+  },
+  {
+    "no": 12,
+    "infinitive": "zahlen",
+    "english": "to pay",
+    "ichPresent": "ich zahle"
+  },
+  {
+    "no": 13,
+    "infinitive": "kosten",
+    "english": "to cost",
+    "ichPresent": "ich koste"
+  },
+  {
+    "no": 14,
+    "infinitive": "suchen",
+    "english": "to search",
+    "ichPresent": "ich suche"
+  },
+  {
+    "no": 15,
+    "infinitive": "brauchen",
+    "english": "to need",
+    "ichPresent": "ich brauche"
+  },
+  {
+    "no": 16,
+    "infinitive": "benutzen",
+    "english": "to use",
+    "ichPresent": "ich benutze"
+  },
+  {
+    "no": 17,
+    "infinitive": "verwenden",
+    "english": "to use",
+    "ichPresent": "ich verwende"
+  },
+  {
+    "no": 18,
+    "infinitive": "kochen",
+    "english": "to cook",
+    "ichPresent": "ich koche"
+  },
+  {
+    "no": 19,
+    "infinitive": "putzen",
+    "english": "to clean",
+    "ichPresent": "ich putze"
+  },
+  {
+    "no": 20,
+    "infinitive": "reinigen",
+    "english": "to clean",
+    "ichPresent": "ich reinige"
+  },
+  {
+    "no": 21,
+    "infinitive": "trocknen",
+    "english": "to dry",
+    "ichPresent": "ich trockne"
+  },
+  {
+    "no": 22,
+    "infinitive": "oeffnen",
+    "english": "to open",
+    "ichPresent": "ich oeffne"
+  },
+  {
+    "no": 23,
+    "infinitive": "erklaeren",
+    "english": "to explain",
+    "ichPresent": "ich erklaere"
+  },
+  {
+    "no": 24,
+    "infinitive": "erzaehlen",
+    "english": "to tell/narrate",
+    "ichPresent": "ich erzaehle"
+  },
+  {
+    "no": 25,
+    "infinitive": "zeigen",
+    "english": "to show",
+    "ichPresent": "ich zeige"
+  },
+  {
+    "no": 26,
+    "infinitive": "glauben",
+    "english": "to believe",
+    "ichPresent": "ich glaube"
+  },
+  {
+    "no": 27,
+    "infinitive": "hoffen",
+    "english": "to hope",
+    "ichPresent": "ich hoffe"
+  },
+  {
+    "no": 28,
+    "infinitive": "planen",
+    "english": "to plan",
+    "ichPresent": "ich plane"
+  },
+  {
+    "no": 29,
+    "infinitive": "organisieren",
+    "english": "to organize",
+    "ichPresent": "ich organisiere"
+  },
+  {
+    "no": 30,
+    "infinitive": "reservieren",
+    "english": "to reserve",
+    "ichPresent": "ich reserviere"
+  },
+  {
+    "no": 31,
+    "infinitive": "buchen",
+    "english": "to book",
+    "ichPresent": "ich buche"
+  },
+  {
+    "no": 32,
+    "infinitive": "reisen",
+    "english": "to travel",
+    "ichPresent": "ich reise"
+  },
+  {
+    "no": 33,
+    "infinitive": "wandern",
+    "english": "to hike",
+    "ichPresent": "ich wandere"
+  },
+  {
+    "no": 34,
+    "infinitive": "trainieren",
+    "english": "to train",
+    "ichPresent": "ich trainiere"
+  },
+  {
+    "no": 35,
+    "infinitive": "proben",
+    "english": "to rehearse",
+    "ichPresent": "ich probe"
+  },
+  {
+    "no": 36,
+    "infinitive": "tanzen",
+    "english": "to dance",
+    "ichPresent": "ich tanze"
+  },
+  {
+    "no": 37,
+    "infinitive": "lachen",
+    "english": "to laugh",
+    "ichPresent": "ich lache"
+  },
+  {
+    "no": 38,
+    "infinitive": "grinsen",
+    "english": "to grin",
+    "ichPresent": "ich grinse"
+  },
+  {
+    "no": 39,
+    "infinitive": "weinen",
+    "english": "to cry",
+    "ichPresent": "ich weine"
+  },
+  {
+    "no": 40,
+    "infinitive": "malen",
+    "english": "to paint",
+    "ichPresent": "ich male"
+  },
+  {
+    "no": 41,
+    "infinitive": "zeichnen",
+    "english": "to draw",
+    "ichPresent": "ich zeichne"
+  },
+  {
+    "no": 42,
+    "infinitive": "basteln",
+    "english": "to craft",
+    "ichPresent": "ich bastle"
+  },
+  {
+    "no": 43,
+    "infinitive": "sammeln",
+    "english": "to collect",
+    "ichPresent": "ich sammle"
+  },
+  {
+    "no": 44,
+    "infinitive": "ordnen",
+    "english": "to arrange",
+    "ichPresent": "ich ordne"
+  },
+  {
+    "no": 45,
+    "infinitive": "sortieren",
+    "english": "to sort",
+    "ichPresent": "ich sortiere"
+  },
+  {
+    "no": 46,
+    "infinitive": "markieren",
+    "english": "to mark",
+    "ichPresent": "ich markiere"
+  },
+  {
+    "no": 47,
+    "infinitive": "notieren",
+    "english": "to note",
+    "ichPresent": "ich notiere"
+  },
+  {
+    "no": 48,
+    "infinitive": "kopieren",
+    "english": "to copy",
+    "ichPresent": "ich kopiere"
+  },
+  {
+    "no": 49,
+    "infinitive": "drucken",
+    "english": "to print",
+    "ichPresent": "ich drucke"
+  },
+  {
+    "no": 50,
+    "infinitive": "senden",
+    "english": "to send",
+    "ichPresent": "ich sende"
+  },
+  {
+    "no": 51,
+    "infinitive": "mailen",
+    "english": "to email",
+    "ichPresent": "ich maile"
+  },
+  {
+    "no": 52,
+    "infinitive": "telefonieren",
+    "english": "to phone",
+    "ichPresent": "ich telefoniere"
+  },
+  {
+    "no": 53,
+    "infinitive": "antworten",
+    "english": "to answer",
+    "ichPresent": "ich antworte"
+  },
+  {
+    "no": 54,
+    "infinitive": "besuchen",
+    "english": "to visit",
+    "ichPresent": "ich besuche"
+  },
+  {
+    "no": 55,
+    "infinitive": "testen",
+    "english": "to test",
+    "ichPresent": "ich teste"
+  },
+  {
+    "no": 56,
+    "infinitive": "kontrollieren",
+    "english": "to check/control",
+    "ichPresent": "ich kontrolliere"
+  },
+  {
+    "no": 57,
+    "infinitive": "messen",
+    "english": "to measure",
+    "ichPresent": "ich messe"
+  },
+  {
+    "no": 58,
+    "infinitive": "rechnen",
+    "english": "to calculate",
+    "ichPresent": "ich rechne"
+  },
+  {
+    "no": 59,
+    "infinitive": "addieren",
+    "english": "to add",
+    "ichPresent": "ich addiere"
+  },
+  {
+    "no": 60,
+    "infinitive": "subtrahieren",
+    "english": "to subtract",
+    "ichPresent": "ich subtrahiere"
+  },
+  {
+    "no": 61,
+    "infinitive": "multiplizieren",
+    "english": "to multiply",
+    "ichPresent": "ich multipliziere"
+  },
+  {
+    "no": 62,
+    "infinitive": "dividieren",
+    "english": "to divide",
+    "ichPresent": "ich dividiere"
+  },
+  {
+    "no": 63,
+    "infinitive": "programmieren",
+    "english": "to program",
+    "ichPresent": "ich programmiere"
+  },
+  {
+    "no": 64,
+    "infinitive": "speichern",
+    "english": "to save/store",
+    "ichPresent": "ich speichere"
+  },
+  {
+    "no": 65,
+    "infinitive": "entfernen",
+    "english": "to remove",
+    "ichPresent": "ich entferne"
+  },
+  {
+    "no": 66,
+    "infinitive": "installieren",
+    "english": "to install",
+    "ichPresent": "ich installiere"
+  },
+  {
+    "no": 67,
+    "infinitive": "aktualisieren",
+    "english": "to update",
+    "ichPresent": "ich aktualisiere"
+  },
+  {
+    "no": 68,
+    "infinitive": "starten",
+    "english": "to start",
+    "ichPresent": "ich starte"
+  },
+  {
+    "no": 69,
+    "infinitive": "stoppen",
+    "english": "to stop",
+    "ichPresent": "ich stoppe"
+  },
+  {
+    "no": 70,
+    "infinitive": "parken",
+    "english": "to park",
+    "ichPresent": "ich parke"
+  },
+  {
+    "no": 71,
+    "infinitive": "tanken",
+    "english": "to refuel",
+    "ichPresent": "ich tanke"
+  },
+  {
+    "no": 72,
+    "infinitive": "bremsen",
+    "english": "to brake",
+    "ichPresent": "ich bremse"
+  },
+  {
+    "no": 73,
+    "infinitive": "lenken",
+    "english": "to steer",
+    "ichPresent": "ich lenke"
+  },
+  {
+    "no": 74,
+    "infinitive": "kleben",
+    "english": "to glue/stick",
+    "ichPresent": "ich klebe"
+  },
+  {
+    "no": 75,
+    "infinitive": "falten",
+    "english": "to fold",
+    "ichPresent": "ich falte"
+  },
+  {
+    "no": 76,
+    "infinitive": "packen",
+    "english": "to pack",
+    "ichPresent": "ich packe"
+  },
+  {
+    "no": 77,
+    "infinitive": "liefern",
+    "english": "to deliver",
+    "ichPresent": "ich liefere"
+  },
+  {
+    "no": 78,
+    "infinitive": "bestellen",
+    "english": "to order",
+    "ichPresent": "ich bestelle"
+  },
+  {
+    "no": 79,
+    "infinitive": "mieten",
+    "english": "to rent",
+    "ichPresent": "ich miete"
+  },
+  {
+    "no": 80,
+    "infinitive": "vermieten",
+    "english": "to rent out",
+    "ichPresent": "ich vermiete"
+  },
+  {
+    "no": 81,
+    "infinitive": "beenden",
+    "english": "to finish/end",
+    "ichPresent": "ich beende"
+  },
+  {
+    "no": 82,
+    "infinitive": "feiern",
+    "english": "to celebrate",
+    "ichPresent": "ich feiere"
+  },
+  {
+    "no": 83,
+    "infinitive": "warten",
+    "english": "to wait",
+    "ichPresent": "ich warte"
+  },
+  {
+    "no": 84,
+    "infinitive": "dauern",
+    "english": "to last",
+    "ichPresent": "ich dauere"
+  },
+  {
+    "no": 85,
+    "infinitive": "passieren",
+    "english": "to happen",
+    "ichPresent": "ich passiere"
+  },
+  {
+    "no": 86,
+    "infinitive": "funktionieren",
+    "english": "to function/work",
+    "ichPresent": "ich funktioniere"
+  },
+  {
+    "no": 87,
+    "infinitive": "regnen",
+    "english": "to rain",
+    "ichPresent": "ich regne"
+  },
+  {
+    "no": 88,
+    "infinitive": "schneien",
+    "english": "to snow",
+    "ichPresent": "ich schneie"
+  },
+  {
+    "no": 89,
+    "infinitive": "blinken",
+    "english": "to blink",
+    "ichPresent": "ich blinke"
+  },
+  {
+    "no": 90,
+    "infinitive": "leuchten",
+    "english": "to shine/glow",
+    "ichPresent": "ich leuchte"
+  },
+  {
+    "no": 91,
+    "infinitive": "klingeln",
+    "english": "to ring",
+    "ichPresent": "ich klingle"
+  },
+  {
+    "no": 92,
+    "infinitive": "rauchen",
+    "english": "to smoke",
+    "ichPresent": "ich rauche"
+  },
+  {
+    "no": 93,
+    "infinitive": "atmen",
+    "english": "to breathe",
+    "ichPresent": "ich atme"
+  },
+  {
+    "no": 94,
+    "infinitive": "duschen",
+    "english": "to shower",
+    "ichPresent": "ich dusche"
+  },
+  {
+    "no": 95,
+    "infinitive": "baden",
+    "english": "to bathe/swim",
+    "ichPresent": "ich bade"
+  },
+  {
+    "no": 96,
+    "infinitive": "spazieren",
+    "english": "to stroll",
+    "ichPresent": "ich spaziere"
+  },
+  {
+    "no": 97,
+    "infinitive": "joggen",
+    "english": "to jog",
+    "ichPresent": "ich jogge"
+  },
+  {
+    "no": 98,
+    "infinitive": "campen",
+    "english": "to camp",
+    "ichPresent": "ich campe"
+  },
+  {
+    "no": 99,
+    "infinitive": "surfen",
+    "english": "to surf",
+    "ichPresent": "ich surfe"
+  },
+  {
+    "no": 100,
+    "infinitive": "chatten",
+    "english": "to chat",
+    "ichPresent": "ich chatte"
+  }
+]

@@ -1,0 +1,501 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Chapter 7 | Doppelkonnektoren Q&A</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="bg-orb orb-a" aria-hidden="true"></div>
+  <div class="bg-orb orb-b" aria-hidden="true"></div>
+  <main class="page-shell">
+    <header class="hero">
+      <p class="kicker">Chapter 7</p>
+      <h1>Doppelkonnektoren Q&amp;A</h1>
+      <p class="lead">Interview question and answer practice with paired German connectors in the same theme and interaction style.</p>
+      <a class="back-link" href="index.html">Back to Landing</a>
+    </header>
+
+    <section class="script-panel">
+      <h2>Formula Box</h2>
+      <div class="result-card">
+        <table class="conj-table" aria-label="Paired German connectors formula box">
+          <thead>
+            <tr>
+              <th>Connector</th>
+              <th>Use</th>
+              <th>Pattern + Example</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>entweder ... oder</td>
+              <td>choice between two options</td>
+              <td>Entweder optimieren wir den Cache, oder wir reduzieren die Abhaengigkeiten.</td>
+            </tr>
+            <tr>
+              <td>sowohl ... als auch</td>
+              <td>both items are true</td>
+              <td>Ich betreue sowohl CI-Stabilitaet als auch Release-Transparenz.</td>
+            </tr>
+            <tr>
+              <td>weder ... noch</td>
+              <td>negates both items</td>
+              <td>Weder der Compiler noch das Netzwerk war die Hauptursache.</td>
+            </tr>
+            <tr>
+              <td>nicht nur ... sondern auch</td>
+              <td>adds stronger second point</td>
+              <td>Wir verbessern nicht nur die Build-Zeit, sondern auch die Debug-Qualitaet.</td>
+            </tr>
+            <tr>
+              <td>zwar ... aber</td>
+              <td>contrast with concession</td>
+              <td>Der Test war zwar gruener, aber die Metrik blieb instabil.</td>
+            </tr>
+            <tr>
+              <td>je ... desto</td>
+              <td>proportional relation</td>
+              <td>Je frueher wir validieren, desto geringer ist das Integrationsrisiko.</td>
+            </tr>
+            <tr>
+              <td>einerseits ... andererseits</td>
+              <td>balanced argument</td>
+              <td>Einerseits brauchen wir Tempo, andererseits benoetigen wir reproduzierbare Qualitaet.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="script-panel">
+      <h2>One Connector Q&amp;A Pair</h2>
+      <p class="status" id="connectorSelectionStatus">Click any connector in Connector Q&amp;A List to update this table.</p>
+      <div class="button-row" aria-label="Voice controls for selected connector pair">
+        <label for="connectorVoiceLanguage">Voice Mode</label>
+        <select id="connectorVoiceLanguage" aria-label="Select voice language">
+          <option value="de" selected>German (DE)</option>
+          <option value="en">English (EN)</option>
+        </select>
+        <label for="connectorSpeedRange">Speed: <span id="connectorSpeedValue">0.95x</span></label>
+        <input id="connectorSpeedRange" type="range" min="0.75" max="1.2" step="0.05" value="0.95" aria-label="Playback speed">
+        <label for="connectorVoicePause">Human Pause</label>
+        <select id="connectorVoicePause" aria-label="Select pause length between lines">
+          <option value="320">Short</option>
+          <option value="680" selected>Natural</option>
+          <option value="1050">Long</option>
+        </select>
+      </div>
+      <div class="button-row" aria-label="Playback actions for selected connector pair">
+        <button id="connectorPlayQuestion" type="button" class="btn ghost">Play Question</button>
+        <button id="connectorPlayAnswer" type="button" class="btn ghost">Play Answer</button>
+        <button id="connectorPlayPair" type="button" class="btn primary">Play Pair</button>
+      </div>
+      <div class="button-row" aria-label="Batch playback actions for connector list">
+        <button id="connectorPlayAllQuestions" type="button" class="btn ghost">Play All Questions</button>
+        <button id="connectorPlayAllAnswers" type="button" class="btn ghost">Play All Answers</button>
+        <button id="connectorPauseResumeVoice" type="button" class="btn">Pause</button>
+        <button id="connectorStopVoice" type="button" class="btn danger">Stop</button>
+      </div>
+      <p class="status" id="connectorVoiceStatus">Voice ready. Select a connector and choose playback.</p>
+      <div class="result-card">
+        <table class="conj-table" aria-label="One connector question and answer pair">
+          <thead>
+            <tr>
+              <th>Connector</th>
+              <th>Line</th>
+              <th>German</th>
+              <th>English</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td id="connectorCellQuestion">entweder ... oder</td>
+              <td>Question</td>
+              <td id="connectorQuestionDe">Arbeiten Sie lieber entweder mit Build-Optimierung oder mit Release-Automatisierung?</td>
+              <td id="connectorQuestionEn">Do you prefer working either on build optimization or on release automation?</td>
+            </tr>
+            <tr>
+              <td id="connectorCellAnswer">entweder ... oder</td>
+              <td>Answer</td>
+              <td id="connectorAnswerDe">Ich arbeite flexibel: entweder beginne ich mit dem Engpass, oder ich stabilisiere zuerst die Qualitaets-Gates.</td>
+              <td id="connectorAnswerEn">I work flexibly: either I start with the bottleneck, or I stabilize the quality gates first.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="script-panel">
+      <h2>Connector Q&amp;A List</h2>
+      <p class="status">Each row contains an interview-style question and answer using a paired connector.</p>
+      <div class="result-card result-card-scroll">
+        <table id="connectorListTable" class="conj-table" aria-label="German paired connectors Q and A list">
+          <thead>
+            <tr>
+              <th>No.</th>
+              <th>Connector</th>
+              <th>Pattern</th>
+              <th>English Hint</th>
+            </tr>
+          </thead>
+          <tbody id="connectorListBody"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <script src="voice-playback.js"></script>
+  <script>
+    (function () {
+      const listTable = document.getElementById("connectorListTable");
+      const status = document.getElementById("connectorSelectionStatus");
+      const connectorCellQuestion = document.getElementById("connectorCellQuestion");
+      const connectorCellAnswer = document.getElementById("connectorCellAnswer");
+      const questionDe = document.getElementById("connectorQuestionDe");
+      const answerDe = document.getElementById("connectorAnswerDe");
+      const questionEn = document.getElementById("connectorQuestionEn");
+      const answerEn = document.getElementById("connectorAnswerEn");
+      const voiceLanguage = document.getElementById("connectorVoiceLanguage");
+      const speedRange = document.getElementById("connectorSpeedRange");
+      const speedValue = document.getElementById("connectorSpeedValue");
+      const voicePause = document.getElementById("connectorVoicePause");
+      const playQuestionBtn = document.getElementById("connectorPlayQuestion");
+      const playAnswerBtn = document.getElementById("connectorPlayAnswer");
+      const playPairBtn = document.getElementById("connectorPlayPair");
+      const playAllQuestionsBtn = document.getElementById("connectorPlayAllQuestions");
+      const playAllAnswersBtn = document.getElementById("connectorPlayAllAnswers");
+      const pauseResumeBtn = document.getElementById("connectorPauseResumeVoice");
+      const stopVoiceBtn = document.getElementById("connectorStopVoice");
+      const voiceStatus = document.getElementById("connectorVoiceStatus");
+      const voiceController = window.createVoicePlaybackController({
+        statusEl: voiceStatus,
+        speedRangeEl: speedRange,
+        speedValueEl: speedValue,
+        pauseSelectEl: voicePause
+      });
+
+      if (!listTable) {
+        return;
+      }
+
+      function getSpeechRate() {
+        return voiceController.getSpeechRate();
+      }
+
+      function getPauseBaseMs() {
+        return voiceController.getPauseBaseMs();
+      }
+
+      function speakSequence(lines, languageKey, options) {
+        voiceController.speakSequence(lines, languageKey, options);
+      }
+
+      function stopVoicePlayback(silent) {
+        voiceController.stop(silent);
+        syncPauseButton();
+      }
+
+      function syncPauseButton() {
+        if (pauseResumeBtn) {
+          pauseResumeBtn.textContent = voiceController.isPaused() ? "Resume" : "Pause";
+        }
+      }
+
+      function getEntryFromRow(row) {
+        const cells = row.querySelectorAll("td");
+        if (cells.length < 4) {
+          return null;
+        }
+
+        return {
+          connector: cells[1].textContent.trim(),
+          questionDe: row.dataset.questionDe || "",
+          answerDe: row.dataset.answerDe || "",
+          questionEn: row.dataset.questionEn || "",
+          answerEn: row.dataset.answerEn || ""
+        };
+      }
+
+      let activeRow = null;
+
+      function applyRow(row) {
+        const entry = getEntryFromRow(row);
+        if (!entry) {
+          return;
+        }
+
+        connectorCellQuestion.textContent = entry.connector;
+        connectorCellAnswer.textContent = entry.connector;
+
+        questionDe.textContent = entry.questionDe;
+        answerDe.textContent = entry.answerDe;
+        questionEn.textContent = entry.questionEn;
+        answerEn.textContent = entry.answerEn;
+
+        if (activeRow) {
+          activeRow.style.background = "";
+        }
+        activeRow = row;
+        activeRow.style.background = "#fff5db";
+
+        status.textContent = "Selected connector: " + entry.connector;
+      }
+
+      function getRows() {
+        return listTable.querySelectorAll("tbody tr");
+      }
+
+      function getActiveRow() {
+        return activeRow || getRows()[0] || null;
+      }
+
+      function getLine(entry, type, languageKey) {
+        if (type === "question") {
+          return languageKey === "de" ? entry.questionDe : entry.questionEn;
+        }
+        return languageKey === "de" ? entry.answerDe : entry.answerEn;
+      }
+
+      function playType(type) {
+        const row = getActiveRow();
+        if (!row) {
+          voiceStatus.textContent = "No connector selected.";
+          return;
+        }
+
+        const entry = getEntryFromRow(row);
+        if (!entry) {
+          voiceStatus.textContent = "Unable to read selected row.";
+          return;
+        }
+
+        const languageKey = voiceLanguage ? voiceLanguage.value : "de";
+        const line = getLine(entry, type, languageKey);
+        if (!line || !line.trim()) {
+          voiceStatus.textContent = "No line available for this action.";
+          return;
+        }
+
+        voiceStatus.textContent = "Playing " + type + " for " + entry.connector + ".";
+        syncPauseButton();
+        speakSequence([line], languageKey, {
+          onItemStart: function () {
+            applyRow(row);
+          }
+        });
+      }
+
+      function playPair() {
+        const row = getActiveRow();
+        if (!row) {
+          voiceStatus.textContent = "No connector selected.";
+          return;
+        }
+
+        const entry = getEntryFromRow(row);
+        if (!entry) {
+          voiceStatus.textContent = "Unable to read selected row.";
+          return;
+        }
+
+        const languageKey = voiceLanguage ? voiceLanguage.value : "de";
+        const lines = [
+          getLine(entry, "question", languageKey),
+          getLine(entry, "answer", languageKey)
+        ].filter(function (line) {
+          return Boolean(line && line.trim());
+        });
+
+        if (!lines.length) {
+          voiceStatus.textContent = "No playable lines in this pair.";
+          return;
+        }
+
+        voiceStatus.textContent = "Playing Q&A pair for " + entry.connector + ".";
+        syncPauseButton();
+        speakSequence(lines, languageKey, {
+          onItemStart: function () {
+            applyRow(row);
+          }
+        });
+      }
+
+      function playAllByType(type) {
+        const languageKey = voiceLanguage ? voiceLanguage.value : "de";
+        const entries = Array.from(getRows()).map(function (row) {
+          const entry = getEntryFromRow(row);
+          if (!entry) {
+            return null;
+          }
+          const line = getLine(entry, type, languageKey);
+          if (!line || !line.trim()) {
+            return null;
+          }
+          return {
+            row: row,
+            line: line
+          };
+        }).filter(function (value) {
+          return Boolean(value);
+        });
+
+        const lines = entries.map(function (entry) {
+          return entry.line;
+        });
+
+        if (!lines.length) {
+          voiceStatus.textContent = "No lines found for this category.";
+          return;
+        }
+
+        voiceStatus.textContent = "Playing all " + type + " lines in " + (languageKey === "de" ? "German" : "English") + ".";
+        speakSequence(lines, languageKey, {
+          onItemStart: function (lineIndex) {
+            const entry = entries[lineIndex];
+            if (entry && entry.row) {
+              applyRow(entry.row);
+            }
+          }
+        });
+      }
+
+      const rowBody = document.getElementById("connectorListBody");
+
+      function createRow(item) {
+        const row = document.createElement("tr");
+        row.innerHTML = `<td>${item.no}</td><td>${item.connector}</td><td>${item.pattern}</td><td>${item.englishHint}</td>`;
+        row.dataset.questionDe = item.questionDe || "";
+        row.dataset.answerDe = item.answerDe || "";
+        row.dataset.questionEn = item.questionEn || "";
+        row.dataset.answerEn = item.answerEn || "";
+        row.style.cursor = "pointer";
+        row.tabIndex = 0;
+        row.setAttribute("role", "button");
+        row.setAttribute("aria-label", "Use this connector in the question and answer table");
+
+        row.addEventListener("click", function () {
+          applyRow(row);
+        });
+
+        row.addEventListener("keydown", function (event) {
+          if (event.key === "Enter" || event.key === " ") {
+            event.preventDefault();
+            applyRow(row);
+          }
+        });
+
+        return row;
+      }
+
+      function renderRows(items) {
+        if (!rowBody) {
+          return;
+        }
+
+        rowBody.innerHTML = "";
+        items.forEach(function (item) {
+          rowBody.appendChild(createRow(item));
+        });
+      }
+
+      async function loadConnectorData() {
+        try {
+          const response = await fetch("data/doppelkonnektoren-qa.json");
+          if (!response.ok) {
+            throw new Error("Failed to load connector data");
+          }
+
+          const items = await response.json();
+          renderRows(items);
+
+          const firstRow = getRows()[0];
+          if (firstRow) {
+            applyRow(firstRow);
+          }
+        } catch (_error) {
+          if (status) {
+            status.textContent = "Unable to load connector list data.";
+          }
+        }
+      }
+
+      loadConnectorData();
+
+      if (playQuestionBtn) {
+        playQuestionBtn.addEventListener("click", function () {
+          playType("question");
+        });
+      }
+
+      if (playAnswerBtn) {
+        playAnswerBtn.addEventListener("click", function () {
+          playType("answer");
+        });
+      }
+
+      if (playPairBtn) {
+        playPairBtn.addEventListener("click", function () {
+          playPair();
+        });
+      }
+
+      if (playAllQuestionsBtn) {
+        playAllQuestionsBtn.addEventListener("click", function () {
+          playAllByType("question");
+        });
+      }
+
+      if (playAllAnswersBtn) {
+        playAllAnswersBtn.addEventListener("click", function () {
+          playAllByType("answer");
+        });
+      }
+
+      if (stopVoiceBtn) {
+        stopVoiceBtn.addEventListener("click", function () {
+          stopVoicePlayback();
+        });
+      }
+
+      if (pauseResumeBtn) {
+        pauseResumeBtn.addEventListener("click", function () {
+          if (voiceController.isPaused()) {
+            voiceController.resume();
+          } else {
+            voiceController.pause();
+          }
+          syncPauseButton();
+        });
+      }
+
+      if (voiceLanguage) {
+        voiceLanguage.addEventListener("change", function () {
+          voiceStatus.textContent = "Voice mode switched to " + (voiceLanguage.value === "de" ? "German" : "English") + ".";
+        });
+      }
+
+      if (speedRange && speedValue) {
+        speedValue.textContent = getSpeechRate().toFixed(2) + "x";
+        speedRange.addEventListener("input", function () {
+          speedValue.textContent = getSpeechRate().toFixed(2) + "x";
+          voiceStatus.textContent = "Speed set to " + getSpeechRate().toFixed(2) + "x.";
+        });
+      }
+
+      if (voicePause) {
+        voicePause.addEventListener("change", function () {
+          const pauseText = (getPauseBaseMs() / 1000).toFixed(1) + "s";
+          voiceStatus.textContent = "Human pause set to " + pauseText + ".";
+        });
+      }
+
+      syncPauseButton();
+    })();
+  </script>
+</body>
+</html>

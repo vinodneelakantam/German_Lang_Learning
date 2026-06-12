@@ -1,0 +1,102 @@
+[
+  {
+    "no": 1,
+    "connector": "entweder ... oder",
+    "pattern": "choice between two options",
+    "englishHint": "either ... or",
+    "questionDe": "Arbeiten Sie lieber entweder mit Build-Optimierung oder mit Release-Automatisierung?",
+    "answerDe": "Ich arbeite flexibel: entweder beginne ich mit dem Engpass, oder ich stabilisiere zuerst die Qualitaets-Gates.",
+    "questionEn": "Do you prefer working either on build optimization or on release automation?",
+    "answerEn": "I work flexibly: either I start with the bottleneck, or I stabilize the quality gates first."
+  },
+  {
+    "no": 2,
+    "connector": "sowohl ... als auch",
+    "pattern": "two points are equally true",
+    "englishHint": "both ... and",
+    "questionDe": "Welche Staerken bringen Sie sowohl in der Integration als auch im Release mit?",
+    "answerDe": "Ich liefere sowohl stabile CI-Workflows als auch klare Release-Entscheidungen mit messbaren Kriterien.",
+    "questionEn": "Which strengths do you bring both in integration and in release work?",
+    "answerEn": "I deliver both stable CI workflows and clear release decisions with measurable criteria."
+  },
+  {
+    "no": 3,
+    "connector": "weder ... noch",
+    "pattern": "negates both options",
+    "englishHint": "neither ... nor",
+    "questionDe": "Was war in Ihrem letzten Build-Fehler weder im Code noch in der Infrastruktur die Ursache?",
+    "answerDe": "Weder der Compiler noch das Netzwerk war die Ursache, sondern eine falsche Konfigurationsdatei.",
+    "questionEn": "In your last build issue, what was caused by neither code nor infrastructure?",
+    "answerEn": "Neither the compiler nor the network was the cause; it was a wrong configuration file."
+  },
+  {
+    "no": 4,
+    "connector": "nicht nur ... sondern auch",
+    "pattern": "adds an emphasized second point",
+    "englishHint": "not only ... but also",
+    "questionDe": "Wie verbessern Sie nicht nur die Geschwindigkeit, sondern auch die Qualitaet?",
+    "answerDe": "Wir kuerzen nicht nur die Pipeline-Zeit, sondern verbessern auch die Reproduzierbarkeit der Testergebnisse.",
+    "questionEn": "How do you improve not only speed but also quality?",
+    "answerEn": "We not only reduce pipeline time, but also improve the reproducibility of test results."
+  },
+  {
+    "no": 5,
+    "connector": "zwar ... aber",
+    "pattern": "concession and contrast",
+    "englishHint": "it is true that ... but",
+    "questionDe": "Was war zwar positiv, aber noch nicht stabil genug?",
+    "answerDe": "Der Nightly-Build war zwar gruener, aber die Fehlerrate in den Regressionstests war noch zu hoch.",
+    "questionEn": "What was positive but still not stable enough?",
+    "answerEn": "The nightly build was greener, but the failure rate in regression tests was still too high."
+  },
+  {
+    "no": 6,
+    "connector": "je ... desto",
+    "pattern": "proportional relation",
+    "englishHint": "the more ... the more/less",
+    "questionDe": "Wie wirkt sich fruehes Testen auf Ihr Projekt aus?",
+    "answerDe": "Je frueher wir integrieren und testen, desto schneller finden wir Blocker mit geringeren Kosten.",
+    "questionEn": "How does early testing affect your project?",
+    "answerEn": "The earlier we integrate and test, the faster we find blockers at lower cost."
+  },
+  {
+    "no": 7,
+    "connector": "einerseits ... andererseits",
+    "pattern": "balanced argument",
+    "englishHint": "on the one hand ... on the other hand",
+    "questionDe": "Wie balancieren Sie Tempo und Stabilitaet?",
+    "answerDe": "Einerseits treiben wir die Iteration schnell voran, andererseits halten wir klare Qualitaets-Gates ein.",
+    "questionEn": "How do you balance speed and stability?",
+    "answerEn": "On the one hand we push iteration quickly, on the other hand we enforce clear quality gates."
+  },
+  {
+    "no": 8,
+    "connector": "sobald ... dann",
+    "pattern": "immediate sequence",
+    "englishHint": "as soon as ... then",
+    "questionDe": "Was machen Sie, sobald ein kritischer Fehler auftritt?",
+    "answerDe": "Sobald ein kritischer Fehler auftritt, dann priorisieren wir ihn und starten sofort eine Root-Cause-Analyse.",
+    "questionEn": "What do you do as soon as a critical issue appears?",
+    "answerEn": "As soon as a critical issue appears, we prioritize it and start a root-cause analysis immediately."
+  },
+  {
+    "no": 9,
+    "connector": "ob ... oder",
+    "pattern": "indirect alternative",
+    "englishHint": "whether ... or",
+    "questionDe": "Wovon machen Sie Ihre Priorisierung abhaengig?",
+    "answerDe": "Ich priorisiere danach, ob ein Problem die Sicherheit betrifft oder nur die Build-Zeit verlaengert.",
+    "questionEn": "What do you base your prioritization on?",
+    "answerEn": "I prioritize based on whether an issue affects safety or only extends build time."
+  },
+  {
+    "no": 10,
+    "connector": "entweder ... oder + sowohl ... als auch",
+    "pattern": "choice plus combined strengths",
+    "englishHint": "either ... or plus both ... and",
+    "questionDe": "Wie entscheiden Sie zwischen kurzfristigen und langfristigen Verbesserungen?",
+    "answerDe": "Entweder loesen wir zuerst den akuten Blocker, oder wir starten direkt eine strukturelle Verbesserung, die sowohl Tempo als auch Stabilitaet bringt.",
+    "questionEn": "How do you decide between short-term and long-term improvements?",
+    "answerEn": "Either we solve the acute blocker first, or we start a structural improvement that brings both speed and stability."
+  }
+]

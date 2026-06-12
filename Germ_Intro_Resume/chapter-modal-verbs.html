@@ -1,0 +1,527 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Chapter 6 | Modalverben im Interview</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="bg-orb orb-a" aria-hidden="true"></div>
+  <div class="bg-orb orb-b" aria-hidden="true"></div>
+  <main class="page-shell">
+    <header class="hero">
+      <p class="kicker">Chapter 6</p>
+      <h1>Modalverben im Interview</h1>
+      <p class="lead">Interactive modal verb chapter in the same layout as regular and irregular verb practice.</p>
+      <a class="back-link" href="index.html">Back to Landing</a>
+    </header>
+
+    <section class="script-panel">
+      <h2>Formula Box</h2>
+      <div class="result-card">
+        <table class="conj-table" aria-label="German modal verbs formula box">
+          <thead>
+            <tr>
+              <th>Topic</th>
+              <th>Formula</th>
+              <th>Example</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Praesens (modal + infinitive)</td>
+              <td>Subjekt + Modalverb (konjugiert) + ... + Vollverb (Infinitiv)</td>
+              <td>Ich kann das Problem heute loesen.</td>
+            </tr>
+            <tr>
+              <td>Praeteritum (common past form)</td>
+              <td>Subjekt + Modalverb (Praeteritum) + ... + Vollverb (Infinitiv)</td>
+              <td>Ich musste gestern lange debuggen.</td>
+            </tr>
+            <tr>
+              <td>Perfekt with modal verbs</td>
+              <td>Subjekt + haben + ... + Vollverb (Infinitiv) + Modalverb (Infinitiv)</td>
+              <td>Ich habe gestern lange debuggen muessen.</td>
+            </tr>
+            <tr>
+              <td>Futur I with modal meaning</td>
+              <td>Subjekt + werden + ... + Vollverb (Infinitiv) + Modalverb (Infinitiv)</td>
+              <td>Ich werde den Testfall morgen wiederholen muessen.</td>
+            </tr>
+            <tr>
+              <td>Polite request</td>
+              <td>Koennen + Subjekt + ... + Vollverb (Infinitiv)?</td>
+              <td>Koennen Sie mir kurz das Log schicken?</td>
+            </tr>
+            <tr>
+              <td>Advice / expectation</td>
+              <td>Subjekt + sollen + ... + Vollverb (Infinitiv)</td>
+              <td>Wir sollen den Fix zuerst im SIL testen.</td>
+            </tr>
+            <tr>
+              <td>Permission / prohibition</td>
+              <td>Subjekt + duerfen / nicht duerfen + ... + Vollverb (Infinitiv)</td>
+              <td>Wir duerfen diesen Build heute freigeben.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="script-panel">
+      <h2>One Modal Verb in 3 Tenses</h2>
+      <p class="status" id="modalVerbSelectionStatus">Click any modal verb in Modal Verb List to update this table.</p>
+      <div class="button-row" aria-label="Voice controls for selected modal verb">
+        <label for="modalVoiceLanguage">Voice Mode</label>
+        <select id="modalVoiceLanguage" aria-label="Select voice language">
+          <option value="de" selected>German (DE)</option>
+          <option value="en">English (EN)</option>
+        </select>
+        <label for="modalSpeedRange">Speed: <span id="modalSpeedValue">0.95x</span></label>
+        <input id="modalSpeedRange" type="range" min="0.75" max="1.2" step="0.05" value="0.95" aria-label="Playback speed">
+        <label for="modalVoicePause">Human Pause</label>
+        <select id="modalVoicePause" aria-label="Select pause length between tenses">
+          <option value="320">Short</option>
+          <option value="680" selected>Natural</option>
+          <option value="1050">Long</option>
+        </select>
+      </div>
+      <div class="button-row" aria-label="Playback actions for selected modal verb">
+        <button id="modalPlayPresent" type="button" class="btn ghost">Play Present</button>
+        <button id="modalPlayPast" type="button" class="btn ghost">Play Past</button>
+        <button id="modalPlayFuture" type="button" class="btn ghost">Play Future</button>
+        <button id="modalPlayAll" type="button" class="btn primary">Play All</button>
+      </div>
+      <div class="button-row" aria-label="Batch playback actions for selected modal verb">
+        <button id="modalPlayAllPresent" type="button" class="btn ghost">Play All Present</button>
+        <button id="modalPlayAllPast" type="button" class="btn ghost">Play All Past</button>
+        <button id="modalPlayAllFuture" type="button" class="btn ghost">Play All Future</button>
+        <button id="modalPauseResumeVoice" type="button" class="btn">Pause</button>
+        <button id="modalStopVoice" type="button" class="btn danger">Stop</button>
+      </div>
+      <p class="status" id="modalVoiceStatus">Voice ready. Select a modal verb and choose a tense to play.</p>
+      <div class="result-card">
+        <table class="conj-table" aria-label="One modal verb across present, past, and future">
+          <thead>
+            <tr>
+              <th>Modal Verb</th>
+              <th>Tense</th>
+              <th>German Sentence</th>
+              <th>English Meaning</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td id="modalVerbCellPresent">koennen</td>
+              <td>Praesens (Present)</td>
+              <td id="modalSentencePresentDe">Heute kann ich die Build-Fehler schnell einordnen.</td>
+              <td id="modalSentencePresentEn">Today I can quickly classify the build failures.</td>
+            </tr>
+            <tr>
+              <td id="modalVerbCellPast">koennen</td>
+              <td>Praeteritum (Past)</td>
+              <td id="modalSentencePastDe">Gestern konnte ich den Blocker mit dem Team loesen.</td>
+              <td id="modalSentencePastEn">Yesterday I was able to solve the blocker with the team.</td>
+            </tr>
+            <tr>
+              <td id="modalVerbCellFuture">koennen</td>
+              <td>Futur I (Future)</td>
+              <td id="modalSentenceFutureDe">Morgen werde ich den Integrationsplan sicher umsetzen koennen.</td>
+              <td id="modalSentenceFutureEn">Tomorrow I will be able to execute the integration plan confidently.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="script-panel">
+      <h2>Modal Verb List</h2>
+      <p class="status">The list focuses on interview-relevant modal usage patterns in ADAS and integration contexts.</p>
+      <div class="result-card result-card-scroll">
+        <table id="modalVerbListTable" class="conj-table" aria-label="German modal verb reference list">
+          <thead>
+            <tr>
+              <th>No.</th>
+              <th>Modal Verb</th>
+              <th>English</th>
+              <th>ich-Form (Praesens)</th>
+              <th>ich-Form (Praeteritum)</th>
+              <th>Perfekt Pattern</th>
+            </tr>
+          </thead>
+          <tbody id="modalVerbListBody"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <script src="voice-playback.js"></script>
+  <script>
+    (function () {
+      const verbTable = document.getElementById("modalVerbListTable");
+      const status = document.getElementById("modalVerbSelectionStatus");
+      const verbCellPresent = document.getElementById("modalVerbCellPresent");
+      const verbCellPast = document.getElementById("modalVerbCellPast");
+      const verbCellFuture = document.getElementById("modalVerbCellFuture");
+      const sentencePresentDe = document.getElementById("modalSentencePresentDe");
+      const sentencePastDe = document.getElementById("modalSentencePastDe");
+      const sentenceFutureDe = document.getElementById("modalSentenceFutureDe");
+      const sentencePresentEn = document.getElementById("modalSentencePresentEn");
+      const sentencePastEn = document.getElementById("modalSentencePastEn");
+      const sentenceFutureEn = document.getElementById("modalSentenceFutureEn");
+      const voiceLanguage = document.getElementById("modalVoiceLanguage");
+      const speedRange = document.getElementById("modalSpeedRange");
+      const speedValue = document.getElementById("modalSpeedValue");
+      const voicePause = document.getElementById("modalVoicePause");
+      const playPresentBtn = document.getElementById("modalPlayPresent");
+      const playPastBtn = document.getElementById("modalPlayPast");
+      const playFutureBtn = document.getElementById("modalPlayFuture");
+      const playAllBtn = document.getElementById("modalPlayAll");
+      const playAllPresentBtn = document.getElementById("modalPlayAllPresent");
+      const playAllPastBtn = document.getElementById("modalPlayAllPast");
+      const playAllFutureBtn = document.getElementById("modalPlayAllFuture");
+      const pauseResumeBtn = document.getElementById("modalPauseResumeVoice");
+      const stopVoiceBtn = document.getElementById("modalStopVoice");
+      const voiceStatus = document.getElementById("modalVoiceStatus");
+      const voiceController = window.createVoicePlaybackController({
+        statusEl: voiceStatus,
+        speedRangeEl: speedRange,
+        speedValueEl: speedValue,
+        pauseSelectEl: voicePause
+      });
+
+      if (!verbTable) {
+        return;
+      }
+
+      function getSpeechRate() {
+        return voiceController.getSpeechRate();
+      }
+
+      function getPauseBaseMs() {
+        return voiceController.getPauseBaseMs();
+      }
+
+      function speakSequence(lines, languageKey, options) {
+        voiceController.speakSequence(lines, languageKey, options);
+      }
+
+      function stopVoicePlayback(silent) {
+        voiceController.stop(silent);
+        syncPauseButton();
+      }
+
+      function syncPauseButton() {
+        if (pauseResumeBtn) {
+          pauseResumeBtn.textContent = voiceController.isPaused() ? "Resume" : "Pause";
+        }
+      }
+
+      function getSentencesFromRow(row) {
+        const cells = row.querySelectorAll("td");
+        if (cells.length < 6) {
+          return null;
+        }
+
+        return {
+          infinitive: cells[1].textContent.trim(),
+          englishInfinitive: cells[2].textContent.trim(),
+          presentDe: row.dataset.presentDe || "",
+          pastDe: row.dataset.pastDe || "",
+          futureDe: row.dataset.futureDe || "",
+          presentEn: row.dataset.presentEn || "",
+          pastEn: row.dataset.pastEn || "",
+          futureEn: row.dataset.futureEn || ""
+        };
+      }
+
+      let activeRow = null;
+
+      function applyVerbFromRow(row) {
+        const sentences = getSentencesFromRow(row);
+        if (!sentences) {
+          return;
+        }
+
+        verbCellPresent.textContent = sentences.infinitive;
+        verbCellPast.textContent = sentences.infinitive;
+        verbCellFuture.textContent = sentences.infinitive;
+
+        sentencePresentDe.textContent = sentences.presentDe;
+        sentencePastDe.textContent = sentences.pastDe;
+        sentenceFutureDe.textContent = sentences.futureDe;
+
+        sentencePresentEn.textContent = sentences.presentEn;
+        sentencePastEn.textContent = sentences.pastEn;
+        sentenceFutureEn.textContent = sentences.futureEn;
+
+        if (activeRow) {
+          activeRow.style.background = "";
+        }
+        activeRow = row;
+        activeRow.style.background = "#fff5db";
+
+        status.textContent = "Selected modal verb: " + sentences.infinitive + " (" + sentences.englishInfinitive + ")";
+      }
+
+      function playAllByTense(tenseKey) {
+        const languageKey = voiceLanguage ? voiceLanguage.value : "de";
+        const valueKey = tenseKey + (languageKey === "de" ? "De" : "En");
+        const entries = Array.from(verbTable.querySelectorAll("tbody tr")).map(function (row) {
+          const sentences = getSentencesFromRow(row);
+          if (!sentences || !sentences[valueKey] || !sentences[valueKey].trim()) {
+            return null;
+          }
+          return {
+            row: row,
+            line: sentences[valueKey]
+          };
+        }).filter(function (entry) {
+          return Boolean(entry);
+        });
+
+        const lines = entries.map(function (entry) {
+          return entry.line;
+        });
+
+        if (!lines.length) {
+          voiceStatus.textContent = "No lines found for this tense category.";
+          return;
+        }
+
+        const tenseName = tenseKey.charAt(0).toUpperCase() + tenseKey.slice(1);
+        voiceStatus.textContent = "Playing all " + tenseName + " lines in " + (languageKey === "de" ? "German" : "English") + ".";
+        speakSequence(lines, languageKey, {
+          onItemStart: function (lineIndex) {
+            const entry = entries[lineIndex];
+            if (entry && entry.row) {
+              applyVerbFromRow(entry.row);
+            }
+          }
+        });
+      }
+
+      function getRows() {
+        return verbTable.querySelectorAll("tbody tr");
+      }
+
+      function getActiveVerbRow() {
+        return activeRow || getRows()[0] || null;
+      }
+
+      function playTense(tenseKey) {
+        const row = getActiveVerbRow();
+        if (!row) {
+          voiceStatus.textContent = "No modal verb selected.";
+          return;
+        }
+
+        const sentences = getSentencesFromRow(row);
+        if (!sentences) {
+          voiceStatus.textContent = "Unable to build the selected modal verb lines.";
+          return;
+        }
+
+        const languageKey = voiceLanguage ? voiceLanguage.value : "de";
+        const valueKey = tenseKey + (languageKey === "de" ? "De" : "En");
+        const line = sentences[valueKey];
+
+        if (!line) {
+          voiceStatus.textContent = "No line found for this tense.";
+          return;
+        }
+
+        voiceStatus.textContent = "Playing " + tenseKey + " for " + sentences.infinitive + ".";
+        syncPauseButton();
+        speakSequence([line], languageKey, {
+          onItemStart: function () {
+            applyVerbFromRow(row);
+          }
+        });
+      }
+
+      function playAllTenses() {
+        const row = getActiveVerbRow();
+        if (!row) {
+          voiceStatus.textContent = "No modal verb selected.";
+          return;
+        }
+
+        const sentences = getSentencesFromRow(row);
+        if (!sentences) {
+          voiceStatus.textContent = "Unable to build the selected modal verb lines.";
+          return;
+        }
+
+        const languageKey = voiceLanguage ? voiceLanguage.value : "de";
+        const lines = [
+          languageKey === "de" ? sentences.presentDe : sentences.presentEn,
+          languageKey === "de" ? sentences.pastDe : sentences.pastEn,
+          languageKey === "de" ? sentences.futureDe : sentences.futureEn
+        ].filter(function (line) {
+          return Boolean(line && line.trim());
+        });
+
+        voiceStatus.textContent = "Playing all tenses for " + sentences.infinitive + ".";
+        syncPauseButton();
+        speakSequence(lines, languageKey, {
+          onItemStart: function () {
+            applyVerbFromRow(row);
+          }
+        });
+      }
+
+      const rowBody = document.getElementById("modalVerbListBody");
+
+      function createVerbRow(item) {
+        const row = document.createElement("tr");
+        row.innerHTML = `<td>${item.no}</td><td>${item.infinitive}</td><td>${item.english}</td><td>${item.ichPresent}</td><td>${item.ichPast}</td><td>${item.perfektPattern}</td>`;
+        row.dataset.presentDe = item.presentDe || "";
+        row.dataset.pastDe = item.pastDe || "";
+        row.dataset.futureDe = item.futureDe || "";
+        row.dataset.presentEn = item.presentEn || "";
+        row.dataset.pastEn = item.pastEn || "";
+        row.dataset.futureEn = item.futureEn || "";
+        row.style.cursor = "pointer";
+        row.tabIndex = 0;
+        row.setAttribute("role", "button");
+        row.setAttribute("aria-label", "Use this modal verb in the tense table");
+
+        row.addEventListener("click", function () {
+          applyVerbFromRow(row);
+        });
+
+        row.addEventListener("keydown", function (event) {
+          if (event.key === "Enter" || event.key === " ") {
+            event.preventDefault();
+            applyVerbFromRow(row);
+          }
+        });
+
+        return row;
+      }
+
+      function renderVerbRows(items) {
+        if (!rowBody) {
+          return;
+        }
+
+        rowBody.innerHTML = "";
+        items.forEach(function (item) {
+          rowBody.appendChild(createVerbRow(item));
+        });
+      }
+
+      async function loadVerbData() {
+        try {
+          const response = await fetch("data/modal-verbs.json");
+          if (!response.ok) {
+            throw new Error("Failed to load modal verbs data");
+          }
+
+          const items = await response.json();
+          renderVerbRows(items);
+
+          const firstRow = getRows()[0];
+          if (firstRow) {
+            applyVerbFromRow(firstRow);
+          }
+        } catch (_error) {
+          if (status) {
+            status.textContent = "Unable to load modal verb list data.";
+          }
+        }
+      }
+
+      loadVerbData();
+
+      if (playPresentBtn) {
+        playPresentBtn.addEventListener("click", function () {
+          playTense("present");
+        });
+      }
+
+      if (playPastBtn) {
+        playPastBtn.addEventListener("click", function () {
+          playTense("past");
+        });
+      }
+
+      if (playFutureBtn) {
+        playFutureBtn.addEventListener("click", function () {
+          playTense("future");
+        });
+      }
+
+      if (playAllBtn) {
+        playAllBtn.addEventListener("click", function () {
+          playAllTenses();
+        });
+      }
+
+      if (playAllPresentBtn) {
+        playAllPresentBtn.addEventListener("click", function () {
+          playAllByTense("present");
+        });
+      }
+
+      if (playAllPastBtn) {
+        playAllPastBtn.addEventListener("click", function () {
+          playAllByTense("past");
+        });
+      }
+
+      if (playAllFutureBtn) {
+        playAllFutureBtn.addEventListener("click", function () {
+          playAllByTense("future");
+        });
+      }
+
+      if (stopVoiceBtn) {
+        stopVoiceBtn.addEventListener("click", function () {
+          stopVoicePlayback();
+        });
+      }
+
+      if (pauseResumeBtn) {
+        pauseResumeBtn.addEventListener("click", function () {
+          if (voiceController.isPaused()) {
+            voiceController.resume();
+          } else {
+            voiceController.pause();
+          }
+
+          syncPauseButton();
+        });
+      }
+
+      if (voiceLanguage) {
+        voiceLanguage.addEventListener("change", function () {
+          voiceStatus.textContent = "Voice mode switched to " + (voiceLanguage.value === "de" ? "German" : "English") + ".";
+        });
+      }
+
+      if (speedRange && speedValue) {
+        speedValue.textContent = getSpeechRate().toFixed(2) + "x";
+        speedRange.addEventListener("input", function () {
+          speedValue.textContent = getSpeechRate().toFixed(2) + "x";
+          voiceStatus.textContent = "Speed set to " + getSpeechRate().toFixed(2) + "x.";
+        });
+      }
+
+      if (voicePause) {
+        voicePause.addEventListener("change", function () {
+          const pauseText = (getPauseBaseMs() / 1000).toFixed(1) + "s";
+          voiceStatus.textContent = "Human pause set to " + pauseText + ".";
+        });
+      }
+
+      syncPauseButton();
+    })();
+  </script>
+</body>
+</html>

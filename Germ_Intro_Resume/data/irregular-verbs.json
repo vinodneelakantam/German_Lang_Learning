@@ -1,0 +1,902 @@
+[
+  {
+    "no": 1,
+    "infinitive": "sein",
+    "english": "to be",
+    "ichPresent": "ich bin",
+    "ichPast": "ich war",
+    "partizipII": "gewesen",
+    "englishPast": "was"
+  },
+  {
+    "no": 2,
+    "infinitive": "haben",
+    "english": "to have",
+    "ichPresent": "ich habe",
+    "ichPast": "ich hatte",
+    "partizipII": "gehabt",
+    "englishPast": "had"
+  },
+  {
+    "no": 3,
+    "infinitive": "werden",
+    "english": "to become",
+    "ichPresent": "ich werde",
+    "ichPast": "ich wurde",
+    "partizipII": "geworden",
+    "englishPast": "became"
+  },
+  {
+    "no": 4,
+    "infinitive": "gehen",
+    "english": "to go",
+    "ichPresent": "ich gehe",
+    "ichPast": "ich ging",
+    "partizipII": "gegangen",
+    "englishPast": "went"
+  },
+  {
+    "no": 5,
+    "infinitive": "kommen",
+    "english": "to come",
+    "ichPresent": "ich komme",
+    "ichPast": "ich kam",
+    "partizipII": "gekommen",
+    "englishPast": "came"
+  },
+  {
+    "no": 6,
+    "infinitive": "sehen",
+    "english": "to see",
+    "ichPresent": "ich sehe",
+    "ichPast": "ich sah",
+    "partizipII": "gesehen",
+    "englishPast": "saw"
+  },
+  {
+    "no": 7,
+    "infinitive": "geben",
+    "english": "to give",
+    "ichPresent": "ich gebe",
+    "ichPast": "ich gab",
+    "partizipII": "gegeben",
+    "englishPast": "gave"
+  },
+  {
+    "no": 8,
+    "infinitive": "nehmen",
+    "english": "to take",
+    "ichPresent": "ich nehme",
+    "ichPast": "ich nahm",
+    "partizipII": "genommen",
+    "englishPast": "took"
+  },
+  {
+    "no": 9,
+    "infinitive": "essen",
+    "english": "to eat",
+    "ichPresent": "ich esse",
+    "ichPast": "ich ass",
+    "partizipII": "gegessen",
+    "englishPast": "ate"
+  },
+  {
+    "no": 10,
+    "infinitive": "trinken",
+    "english": "to drink",
+    "ichPresent": "ich trinke",
+    "ichPast": "ich trank",
+    "partizipII": "getrunken",
+    "englishPast": "drank"
+  },
+  {
+    "no": 11,
+    "infinitive": "sprechen",
+    "english": "to speak",
+    "ichPresent": "ich spreche",
+    "ichPast": "ich sprach",
+    "partizipII": "gesprochen",
+    "englishPast": "spoke"
+  },
+  {
+    "no": 12,
+    "infinitive": "lesen",
+    "english": "to read",
+    "ichPresent": "ich lese",
+    "ichPast": "ich las",
+    "partizipII": "gelesen",
+    "englishPast": "read"
+  },
+  {
+    "no": 13,
+    "infinitive": "schreiben",
+    "english": "to write",
+    "ichPresent": "ich schreibe",
+    "ichPast": "ich schrieb",
+    "partizipII": "geschrieben",
+    "englishPast": "wrote"
+  },
+  {
+    "no": 14,
+    "infinitive": "fahren",
+    "english": "to drive",
+    "ichPresent": "ich fahre",
+    "ichPast": "ich fuhr",
+    "partizipII": "gefahren",
+    "englishPast": "drove"
+  },
+  {
+    "no": 15,
+    "infinitive": "laufen",
+    "english": "to run",
+    "ichPresent": "ich laufe",
+    "ichPast": "ich lief",
+    "partizipII": "gelaufen",
+    "englishPast": "ran"
+  },
+  {
+    "no": 16,
+    "infinitive": "schlafen",
+    "english": "to sleep",
+    "ichPresent": "ich schlafe",
+    "ichPast": "ich schlief",
+    "partizipII": "geschlafen",
+    "englishPast": "slept"
+  },
+  {
+    "no": 17,
+    "infinitive": "helfen",
+    "english": "to help",
+    "ichPresent": "ich helfe",
+    "ichPast": "ich half",
+    "partizipII": "geholfen",
+    "englishPast": "helped"
+  },
+  {
+    "no": 18,
+    "infinitive": "treffen",
+    "english": "to meet",
+    "ichPresent": "ich treffe",
+    "ichPast": "ich traf",
+    "partizipII": "getroffen",
+    "englishPast": "met"
+  },
+  {
+    "no": 19,
+    "infinitive": "finden",
+    "english": "to find",
+    "ichPresent": "ich finde",
+    "ichPast": "ich fand",
+    "partizipII": "gefunden",
+    "englishPast": "found"
+  },
+  {
+    "no": 20,
+    "infinitive": "bleiben",
+    "english": "to stay",
+    "ichPresent": "ich bleibe",
+    "ichPast": "ich blieb",
+    "partizipII": "geblieben",
+    "englishPast": "stayed"
+  },
+  {
+    "no": 21,
+    "infinitive": "beginnen",
+    "english": "to begin",
+    "ichPresent": "ich beginne",
+    "ichPast": "ich begann",
+    "partizipII": "begonnen",
+    "englishPast": "began"
+  },
+  {
+    "no": 22,
+    "infinitive": "gewinnen",
+    "english": "to win",
+    "ichPresent": "ich gewinne",
+    "ichPast": "ich gewann",
+    "partizipII": "gewonnen",
+    "englishPast": "won"
+  },
+  {
+    "no": 23,
+    "infinitive": "verlieren",
+    "english": "to lose",
+    "ichPresent": "ich verliere",
+    "ichPast": "ich verlor",
+    "partizipII": "verloren",
+    "englishPast": "lost"
+  },
+  {
+    "no": 24,
+    "infinitive": "rufen",
+    "english": "to call",
+    "ichPresent": "ich rufe",
+    "ichPast": "ich rief",
+    "partizipII": "gerufen",
+    "englishPast": "called"
+  },
+  {
+    "no": 25,
+    "infinitive": "halten",
+    "english": "to hold",
+    "ichPresent": "ich halte",
+    "ichPast": "ich hielt",
+    "partizipII": "gehalten",
+    "englishPast": "held"
+  },
+  {
+    "no": 26,
+    "infinitive": "tragen",
+    "english": "to carry",
+    "ichPresent": "ich trage",
+    "ichPast": "ich trug",
+    "partizipII": "getragen",
+    "englishPast": "carried"
+  },
+  {
+    "no": 27,
+    "infinitive": "sitzen",
+    "english": "to sit",
+    "ichPresent": "ich sitze",
+    "ichPast": "ich sass",
+    "partizipII": "gesessen",
+    "englishPast": "sat"
+  },
+  {
+    "no": 28,
+    "infinitive": "liegen",
+    "english": "to lie",
+    "ichPresent": "ich liege",
+    "ichPast": "ich lag",
+    "partizipII": "gelegen",
+    "englishPast": "lay"
+  },
+  {
+    "no": 29,
+    "infinitive": "stehen",
+    "english": "to stand",
+    "ichPresent": "ich stehe",
+    "ichPast": "ich stand",
+    "partizipII": "gestanden",
+    "englishPast": "stood"
+  },
+  {
+    "no": 30,
+    "infinitive": "wissen",
+    "english": "to know (fact)",
+    "ichPresent": "ich weiss",
+    "ichPast": "ich wusste",
+    "partizipII": "gewusst",
+    "englishPast": "knew"
+  },
+  {
+    "no": 31,
+    "infinitive": "kennen",
+    "english": "to know (person)",
+    "ichPresent": "ich kenne",
+    "ichPast": "ich kannte",
+    "partizipII": "gekannt",
+    "englishPast": "knew"
+  },
+  {
+    "no": 32,
+    "infinitive": "denken",
+    "english": "to think",
+    "ichPresent": "ich denke",
+    "ichPast": "ich dachte",
+    "partizipII": "gedacht",
+    "englishPast": "thought"
+  },
+  {
+    "no": 33,
+    "infinitive": "bringen",
+    "english": "to bring",
+    "ichPresent": "ich bringe",
+    "ichPast": "ich brachte",
+    "partizipII": "gebracht",
+    "englishPast": "brought"
+  },
+  {
+    "no": 34,
+    "infinitive": "brennen",
+    "english": "to burn",
+    "ichPresent": "ich brenne",
+    "ichPast": "ich brannte",
+    "partizipII": "gebrannt",
+    "englishPast": "burned"
+  },
+  {
+    "no": 35,
+    "infinitive": "nennen",
+    "english": "to name",
+    "ichPresent": "ich nenne",
+    "ichPast": "ich nannte",
+    "partizipII": "genannt",
+    "englishPast": "named"
+  },
+  {
+    "no": 36,
+    "infinitive": "rennen",
+    "english": "to run fast",
+    "ichPresent": "ich renne",
+    "ichPast": "ich rannte",
+    "partizipII": "gerannt",
+    "englishPast": "ran"
+  },
+  {
+    "no": 37,
+    "infinitive": "singen",
+    "english": "to sing",
+    "ichPresent": "ich singe",
+    "ichPast": "ich sang",
+    "partizipII": "gesungen",
+    "englishPast": "sang"
+  },
+  {
+    "no": 38,
+    "infinitive": "schwimmen",
+    "english": "to swim",
+    "ichPresent": "ich schwimme",
+    "ichPast": "ich schwamm",
+    "partizipII": "geschwommen",
+    "englishPast": "swam"
+  },
+  {
+    "no": 39,
+    "infinitive": "fliegen",
+    "english": "to fly",
+    "ichPresent": "ich fliege",
+    "ichPast": "ich flog",
+    "partizipII": "geflogen",
+    "englishPast": "flew"
+  },
+  {
+    "no": 40,
+    "infinitive": "ziehen",
+    "english": "to pull",
+    "ichPresent": "ich ziehe",
+    "ichPast": "ich zog",
+    "partizipII": "gezogen",
+    "englishPast": "pulled"
+  },
+  {
+    "no": 41,
+    "infinitive": "steigen",
+    "english": "to climb",
+    "ichPresent": "ich steige",
+    "ichPast": "ich stieg",
+    "partizipII": "gestiegen",
+    "englishPast": "climbed"
+  },
+  {
+    "no": 42,
+    "infinitive": "fallen",
+    "english": "to fall",
+    "ichPresent": "ich falle",
+    "ichPast": "ich fiel",
+    "partizipII": "gefallen",
+    "englishPast": "fell"
+  },
+  {
+    "no": 43,
+    "infinitive": "schneiden",
+    "english": "to cut",
+    "ichPresent": "ich schneide",
+    "ichPast": "ich schnitt",
+    "partizipII": "geschnitten",
+    "englishPast": "cut"
+  },
+  {
+    "no": 44,
+    "infinitive": "beissen",
+    "english": "to bite",
+    "ichPresent": "ich beisse",
+    "ichPast": "ich biss",
+    "partizipII": "gebissen",
+    "englishPast": "bit"
+  },
+  {
+    "no": 45,
+    "infinitive": "reissen",
+    "english": "to tear",
+    "ichPresent": "ich reisse",
+    "ichPast": "ich riss",
+    "partizipII": "gerissen",
+    "englishPast": "tore"
+  },
+  {
+    "no": 46,
+    "infinitive": "scheinen",
+    "english": "to shine/seem",
+    "ichPresent": "ich scheine",
+    "ichPast": "ich schien",
+    "partizipII": "geschienen",
+    "englishPast": "shone/seemed"
+  },
+  {
+    "no": 47,
+    "infinitive": "treiben",
+    "english": "to drive/push",
+    "ichPresent": "ich treibe",
+    "ichPast": "ich trieb",
+    "partizipII": "getrieben",
+    "englishPast": "drove/pushed"
+  },
+  {
+    "no": 48,
+    "infinitive": "leiden",
+    "english": "to suffer",
+    "ichPresent": "ich leide",
+    "ichPast": "ich litt",
+    "partizipII": "gelitten",
+    "englishPast": "suffered"
+  },
+  {
+    "no": 49,
+    "infinitive": "meiden",
+    "english": "to avoid",
+    "ichPresent": "ich meide",
+    "ichPast": "ich mied",
+    "partizipII": "gemieden",
+    "englishPast": "avoided"
+  },
+  {
+    "no": 50,
+    "infinitive": "tun",
+    "english": "to do",
+    "ichPresent": "ich tue",
+    "ichPast": "ich tat",
+    "partizipII": "getan",
+    "englishPast": "did"
+  },
+  {
+    "no": 51,
+    "infinitive": "backen",
+    "english": "to bake",
+    "ichPresent": "ich backe",
+    "ichPast": "ich buk",
+    "partizipII": "gebacken",
+    "englishPast": "baked"
+  },
+  {
+    "no": 52,
+    "infinitive": "laden",
+    "english": "to load",
+    "ichPresent": "ich lade",
+    "ichPast": "ich lud",
+    "partizipII": "geladen",
+    "englishPast": "loaded"
+  },
+  {
+    "no": 53,
+    "infinitive": "schlagen",
+    "english": "to hit",
+    "ichPresent": "ich schlage",
+    "ichPast": "ich schlug",
+    "partizipII": "geschlagen",
+    "englishPast": "hit"
+  },
+  {
+    "no": 54,
+    "infinitive": "wachsen",
+    "english": "to grow",
+    "ichPresent": "ich wachse",
+    "ichPast": "ich wuchs",
+    "partizipII": "gewachsen",
+    "englishPast": "grew"
+  },
+  {
+    "no": 55,
+    "infinitive": "waschen",
+    "english": "to wash",
+    "ichPresent": "ich wasche",
+    "ichPast": "ich wusch",
+    "partizipII": "gewaschen",
+    "englishPast": "washed"
+  },
+  {
+    "no": 56,
+    "infinitive": "werfen",
+    "english": "to throw",
+    "ichPresent": "ich werfe",
+    "ichPast": "ich warf",
+    "partizipII": "geworfen",
+    "englishPast": "threw"
+  },
+  {
+    "no": 57,
+    "infinitive": "stossen",
+    "english": "to push",
+    "ichPresent": "ich stosse",
+    "ichPast": "ich stiess",
+    "partizipII": "gestossen",
+    "englishPast": "pushed"
+  },
+  {
+    "no": 58,
+    "infinitive": "lassen",
+    "english": "to let",
+    "ichPresent": "ich lasse",
+    "ichPast": "ich liess",
+    "partizipII": "gelassen",
+    "englishPast": "let"
+  },
+  {
+    "no": 59,
+    "infinitive": "bitten",
+    "english": "to ask/request",
+    "ichPresent": "ich bitte",
+    "ichPast": "ich bat",
+    "partizipII": "gebeten",
+    "englishPast": "asked"
+  },
+  {
+    "no": 60,
+    "infinitive": "binden",
+    "english": "to bind",
+    "ichPresent": "ich binde",
+    "ichPast": "ich band",
+    "partizipII": "gebunden",
+    "englishPast": "bound"
+  },
+  {
+    "no": 61,
+    "infinitive": "dringen",
+    "english": "to penetrate",
+    "ichPresent": "ich dringe",
+    "ichPast": "ich drang",
+    "partizipII": "gedrungen",
+    "englishPast": "penetrated"
+  },
+  {
+    "no": 62,
+    "infinitive": "empfehlen",
+    "english": "to recommend",
+    "ichPresent": "ich empfehle",
+    "ichPast": "ich empfahl",
+    "partizipII": "empfohlen",
+    "englishPast": "recommended"
+  },
+  {
+    "no": 63,
+    "infinitive": "erschrecken",
+    "english": "to be frightened",
+    "ichPresent": "ich erschrecke",
+    "ichPast": "ich erschrak",
+    "partizipII": "erschrocken",
+    "englishPast": "was frightened"
+  },
+  {
+    "no": 64,
+    "infinitive": "fressen",
+    "english": "to eat (animals)",
+    "ichPresent": "ich fresse",
+    "ichPast": "ich frass",
+    "partizipII": "gefressen",
+    "englishPast": "ate"
+  },
+  {
+    "no": 65,
+    "infinitive": "frieren",
+    "english": "to freeze",
+    "ichPresent": "ich friere",
+    "ichPast": "ich fror",
+    "partizipII": "gefroren",
+    "englishPast": "froze"
+  },
+  {
+    "no": 66,
+    "infinitive": "graben",
+    "english": "to dig",
+    "ichPresent": "ich grabe",
+    "ichPast": "ich grub",
+    "partizipII": "gegraben",
+    "englishPast": "dug"
+  },
+  {
+    "no": 67,
+    "infinitive": "greifen",
+    "english": "to grab",
+    "ichPresent": "ich greife",
+    "ichPast": "ich griff",
+    "partizipII": "gegriffen",
+    "englishPast": "grabbed"
+  },
+  {
+    "no": 68,
+    "infinitive": "heben",
+    "english": "to lift",
+    "ichPresent": "ich hebe",
+    "ichPast": "ich hob",
+    "partizipII": "gehoben",
+    "englishPast": "lifted"
+  },
+  {
+    "no": 69,
+    "infinitive": "klingen",
+    "english": "to sound",
+    "ichPresent": "ich klinge",
+    "ichPast": "ich klang",
+    "partizipII": "geklungen",
+    "englishPast": "sounded"
+  },
+  {
+    "no": 70,
+    "infinitive": "kneifen",
+    "english": "to pinch",
+    "ichPresent": "ich kneife",
+    "ichPast": "ich kniff",
+    "partizipII": "gekniffen",
+    "englishPast": "pinched"
+  },
+  {
+    "no": 71,
+    "infinitive": "kriechen",
+    "english": "to crawl",
+    "ichPresent": "ich krieche",
+    "ichPast": "ich kroch",
+    "partizipII": "gekrochen",
+    "englishPast": "crawled"
+  },
+  {
+    "no": 72,
+    "infinitive": "luegen",
+    "english": "to lie (not truth)",
+    "ichPresent": "ich luege",
+    "ichPast": "ich log",
+    "partizipII": "gelogen",
+    "englishPast": "lied"
+  },
+  {
+    "no": 73,
+    "infinitive": "pfeifen",
+    "english": "to whistle",
+    "ichPresent": "ich pfeife",
+    "ichPast": "ich pfiff",
+    "partizipII": "gepfiffen",
+    "englishPast": "whistled"
+  },
+  {
+    "no": 74,
+    "infinitive": "reiten",
+    "english": "to ride",
+    "ichPresent": "ich reite",
+    "ichPast": "ich ritt",
+    "partizipII": "geritten",
+    "englishPast": "rode"
+  },
+  {
+    "no": 75,
+    "infinitive": "riechen",
+    "english": "to smell",
+    "ichPresent": "ich rieche",
+    "ichPast": "ich roch",
+    "partizipII": "gerochen",
+    "englishPast": "smelled"
+  },
+  {
+    "no": 76,
+    "infinitive": "saufen",
+    "english": "to drink heavily",
+    "ichPresent": "ich saufe",
+    "ichPast": "ich soff",
+    "partizipII": "gesoffen",
+    "englishPast": "drank heavily"
+  },
+  {
+    "no": 77,
+    "infinitive": "schieben",
+    "english": "to push",
+    "ichPresent": "ich schiebe",
+    "ichPast": "ich schob",
+    "partizipII": "geschoben",
+    "englishPast": "pushed"
+  },
+  {
+    "no": 78,
+    "infinitive": "schiessen",
+    "english": "to shoot",
+    "ichPresent": "ich schiesse",
+    "ichPast": "ich schoss",
+    "partizipII": "geschossen",
+    "englishPast": "shot"
+  },
+  {
+    "no": 79,
+    "infinitive": "schliessen",
+    "english": "to close",
+    "ichPresent": "ich schliesse",
+    "ichPast": "ich schloss",
+    "partizipII": "geschlossen",
+    "englishPast": "closed"
+  },
+  {
+    "no": 80,
+    "infinitive": "schmelzen",
+    "english": "to melt",
+    "ichPresent": "ich schmelze",
+    "ichPast": "ich schmolz",
+    "partizipII": "geschmolzen",
+    "englishPast": "melted"
+  },
+  {
+    "no": 81,
+    "infinitive": "schreien",
+    "english": "to scream",
+    "ichPresent": "ich schreie",
+    "ichPast": "ich schrie",
+    "partizipII": "geschrien",
+    "englishPast": "screamed"
+  },
+  {
+    "no": 82,
+    "infinitive": "schweigen",
+    "english": "to be silent",
+    "ichPresent": "ich schweige",
+    "ichPast": "ich schwieg",
+    "partizipII": "geschwiegen",
+    "englishPast": "was silent"
+  },
+  {
+    "no": 83,
+    "infinitive": "senden",
+    "english": "to send",
+    "ichPresent": "ich sende",
+    "ichPast": "ich sandte",
+    "partizipII": "gesandt",
+    "englishPast": "sent"
+  },
+  {
+    "no": 84,
+    "infinitive": "sinken",
+    "english": "to sink",
+    "ichPresent": "ich sinke",
+    "ichPast": "ich sank",
+    "partizipII": "gesunken",
+    "englishPast": "sank"
+  },
+  {
+    "no": 85,
+    "infinitive": "spinnen",
+    "english": "to spin",
+    "ichPresent": "ich spinne",
+    "ichPast": "ich spann",
+    "partizipII": "gesponnen",
+    "englishPast": "spun"
+  },
+  {
+    "no": 86,
+    "infinitive": "springen",
+    "english": "to jump",
+    "ichPresent": "ich springe",
+    "ichPast": "ich sprang",
+    "partizipII": "gesprungen",
+    "englishPast": "jumped"
+  },
+  {
+    "no": 87,
+    "infinitive": "stechen",
+    "english": "to sting",
+    "ichPresent": "ich steche",
+    "ichPast": "ich stach",
+    "partizipII": "gestochen",
+    "englishPast": "stung"
+  },
+  {
+    "no": 88,
+    "infinitive": "stehlen",
+    "english": "to steal",
+    "ichPresent": "ich stehle",
+    "ichPast": "ich stahl",
+    "partizipII": "gestohlen",
+    "englishPast": "stole"
+  },
+  {
+    "no": 89,
+    "infinitive": "sterben",
+    "english": "to die",
+    "ichPresent": "ich sterbe",
+    "ichPast": "ich starb",
+    "partizipII": "gestorben",
+    "englishPast": "died"
+  },
+  {
+    "no": 90,
+    "infinitive": "stinken",
+    "english": "to stink",
+    "ichPresent": "ich stinke",
+    "ichPast": "ich stank",
+    "partizipII": "gestunken",
+    "englishPast": "stank"
+  },
+  {
+    "no": 91,
+    "infinitive": "streichen",
+    "english": "to stroke/paint",
+    "ichPresent": "ich streiche",
+    "ichPast": "ich strich",
+    "partizipII": "gestrichen",
+    "englishPast": "stroked/painted"
+  },
+  {
+    "no": 92,
+    "infinitive": "streiten",
+    "english": "to argue",
+    "ichPresent": "ich streite",
+    "ichPast": "ich stritt",
+    "partizipII": "gestritten",
+    "englishPast": "argued"
+  },
+  {
+    "no": 93,
+    "infinitive": "treten",
+    "english": "to step",
+    "ichPresent": "ich trete",
+    "ichPast": "ich trat",
+    "partizipII": "getreten",
+    "englishPast": "stepped"
+  },
+  {
+    "no": 94,
+    "infinitive": "verderben",
+    "english": "to spoil",
+    "ichPresent": "ich verderbe",
+    "ichPast": "ich verdarb",
+    "partizipII": "verdorben",
+    "englishPast": "spoiled"
+  },
+  {
+    "no": 95,
+    "infinitive": "vergessen",
+    "english": "to forget",
+    "ichPresent": "ich vergesse",
+    "ichPast": "ich vergass",
+    "partizipII": "vergessen",
+    "englishPast": "forgot"
+  },
+  {
+    "no": 96,
+    "infinitive": "wiegen",
+    "english": "to weigh",
+    "ichPresent": "ich wiege",
+    "ichPast": "ich wog",
+    "partizipII": "gewogen",
+    "englishPast": "weighed"
+  },
+  {
+    "no": 97,
+    "infinitive": "zwingen",
+    "english": "to force",
+    "ichPresent": "ich zwinge",
+    "ichPast": "ich zwang",
+    "partizipII": "gezwungen",
+    "englishPast": "forced"
+  },
+  {
+    "no": 98,
+    "infinitive": "duerfen",
+    "english": "to be allowed",
+    "ichPresent": "ich darf",
+    "ichPast": "ich durfte",
+    "partizipII": "gedurft",
+    "englishPast": "was allowed"
+  },
+  {
+    "no": 99,
+    "infinitive": "koennen",
+    "english": "to be able to",
+    "ichPresent": "ich kann",
+    "ichPast": "ich konnte",
+    "partizipII": "gekonnt",
+    "englishPast": "was able to"
+  },
+  {
+    "no": 100,
+    "infinitive": "muessen",
+    "english": "to have to",
+    "ichPresent": "ich muss",
+    "ichPast": "ich musste",
+    "partizipII": "gemusst",
+    "englishPast": "had to"
+  }
+]

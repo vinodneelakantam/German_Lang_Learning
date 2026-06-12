@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Chapter 3 | Experience Walkthrough</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="bg-orb orb-a" aria-hidden="true"></div>
+  <div class="bg-orb orb-b" aria-hidden="true"></div>
+  <main class="page-shell">
+    <header class="hero">
+      <p class="kicker">Chapter 3</p>
+      <h1>Experience Chapters</h1>
+      <a class="back-link" href="index.html">Back to Landing</a>
+    </header>
+
+    <section class="controls" aria-label="Voice controls">
+      <label for="speedRange">Speed: <span id="speedValue">0.95x</span></label>
+      <input id="speedRange" type="range" min="0.75" max="1.2" step="0.05" value="0.95">
+
+      <label class="checkbox-row" for="helperModeToggle">
+        <input id="helperModeToggle" type="checkbox">
+        Pronunciation Helper Mode (slow + chunked pauses)
+      </label>
+
+      <label for="helperPauseRange">Chunk pause: <span id="helperPauseValue">700ms</span></label>
+      <input id="helperPauseRange" type="range" min="300" max="1400" step="100" value="700">
+
+      <div class="button-row">
+        <button id="pauseResumeBtn" class="btn">Pause</button>
+        <button id="stopBtn" class="btn danger">Stop</button>
+      </div>
+    </section>
+
+    <div class="chapter-layout">
+      <div class="chapter-main">
+        <section class="company-panel">
+          <h2>Experience Chapters (Resume Walkthrough)</h2>
+          <div class="company-controls">
+            <label for="experienceRolePicker">Role</label>
+            <select id="experienceRolePicker"></select>
+            <label for="experienceLinePicker">Chapter line</label>
+            <select id="experienceLinePicker"></select>
+          </div>
+          <div class="result-card result-card-scroll">
+            <p><strong>Role:</strong> <span id="expRoleMeta">-</span></p>
+            <p><strong>Erklärung (DE):</strong> <span id="expLineDe">-</span></p>
+            <p><strong>Meaning (EN):</strong> <span id="expLineEn">-</span></p>
+          </div>
+          <div class="button-row">
+            <button id="playExperienceLineBtn" class="btn">Play Line</button>
+            <button id="playExperienceRoleBtn" class="btn primary">Play Full Role Chapter</button>
+            <button id="copyExperienceRoleBtn" class="btn ghost">Copy Full Role Chapter</button>
+            <button id="experienceHintBtn" class="btn ghost">Hints</button>
+          </div>
+          <p class="status" id="playbackStatus" aria-live="polite">Ready.</p>
+        </section>
+      </div>
+
+      <aside class="chapter-side">
+        <section id="experienceHintPanel" class="hint-panel hint-panel-fixed">
+          <div class="panel-head panel-head-tight">
+            <h2>German Learner Hints</h2>
+            <span id="experienceHintMeta" class="hint-meta">Current line</span>
+          </div>
+          <div id="experienceHintContent" class="hint-content hint-content-scroll" role="region" aria-live="polite" aria-label="German learner hints"></div>
+        </section>
+      </aside>
+    </div>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>

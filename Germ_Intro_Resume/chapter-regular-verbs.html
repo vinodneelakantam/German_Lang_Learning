@@ -1,0 +1,820 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Chapter 4 | 100 Regelmaessige Verben</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="bg-orb orb-a" aria-hidden="true"></div>
+  <div class="bg-orb orb-b" aria-hidden="true"></div>
+  <main class="page-shell">
+    <header class="hero">
+      <p class="kicker">Chapter 4</p>
+      <h1>100 Regelmaessige Verben</h1>
+      <p class="lead">Quick reference list for common regular German verbs in interview practice.</p>
+      <a class="back-link" href="index.html">Back to Landing</a>
+    </header>
+
+    <section class="script-panel">
+      <h2>Formula Box</h2>
+      <div class="result-card">
+        <table class="conj-table" aria-label="Regular German verb formula box">
+          <thead>
+            <tr>
+              <th>Topic</th>
+              <th>Formula</th>
+              <th>Example</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Infinitiv</td>
+              <td>Base dictionary form</td>
+              <td>arbeiten, lernen, machen</td>
+            </tr>
+            <tr>
+              <td>Praesens (ich-form)</td>
+              <td>Verb stem + e</td>
+              <td>arbeiten -> ich arbeite</td>
+            </tr>
+            <tr>
+              <td>Partizip II (regular)</td>
+              <td>ge + verb stem + t</td>
+              <td>machen -> gemacht</td>
+            </tr>
+            <tr>
+              <td>Perfekt with haben</td>
+              <td>Subjekt + haben (konjugiert) + Partizip II</td>
+              <td>Ich habe gearbeitet.</td>
+            </tr>
+            <tr>
+              <td>Futur I</td>
+              <td>Subjekt + werden (konjugiert) + Infinitiv</td>
+              <td>Ich werde arbeiten.</td>
+            </tr>
+            <tr>
+              <td>Exception: -ieren verbs</td>
+              <td>No ge- in Partizip II</td>
+              <td>studieren -> studiert</td>
+            </tr>
+            <tr>
+              <td>Exception: inseparable prefixes</td>
+              <td>No ge- (be-, ver-, er-, ent-, emp-, zer-, miss-, ge-)</td>
+              <td>benutzen -> benutzt</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="script-panel">
+      <h2>One Verb in 3 Tenses</h2>
+      <p class="status" id="verbSelectionStatus">Click any verb in Verb List to update this table.</p>
+      <div class="button-row" aria-label="Voice controls for selected regular verb">
+        <label for="regularVoiceLanguage">Voice Mode</label>
+        <select id="regularVoiceLanguage" aria-label="Select voice language">
+          <option value="de" selected>German (DE)</option>
+          <option value="en">English (EN)</option>
+        </select>
+        <label for="regularSpeedRange">Speed: <span id="regularSpeedValue">0.95x</span></label>
+        <input id="regularSpeedRange" type="range" min="0.75" max="1.2" step="0.05" value="0.95" aria-label="Playback speed">
+        <label for="regularVoicePause">Human Pause</label>
+        <select id="regularVoicePause" aria-label="Select pause length between tenses">
+          <option value="320">Short</option>
+          <option value="680" selected>Natural</option>
+          <option value="1050">Long</option>
+        </select>
+      </div>
+      <div class="button-row" aria-label="Playback actions for selected regular verb">
+        <button id="regularPlayPresent" type="button" class="btn ghost">Play Present</button>
+        <button id="regularPlayPast" type="button" class="btn ghost">Play Past</button>
+        <button id="regularPlayFuture" type="button" class="btn ghost">Play Future</button>
+        <button id="regularPlayAll" type="button" class="btn primary">Play All</button>
+      </div>
+      <div class="button-row" aria-label="Batch playback actions for selected regular verb">
+        <button id="regularPlayAllPresent" type="button" class="btn ghost">Play All Present</button>
+        <button id="regularPlayAllPast" type="button" class="btn ghost">Play All Past</button>
+        <button id="regularPlayAllFuture" type="button" class="btn ghost">Play All Future</button>
+        <button id="regularPauseResumeVoice" type="button" class="btn">Pause</button>
+        <button id="regularStopVoice" type="button" class="btn danger">Stop</button>
+      </div>
+      <p class="status" id="regularVoiceStatus">Voice ready. Select a verb and choose a tense to play.</p>
+      <div class="result-card">
+        <table class="conj-table" aria-label="One verb across present, past, and future">
+          <thead>
+            <tr>
+              <th>Verb</th>
+              <th>Tense</th>
+              <th>German Sentence</th>
+              <th>English Meaning</th>
+            </tr>
+          </thead>
+          <tbody id="oneVerbTenseBody">
+            <tr>
+              <td id="verbCellPresent">arbeiten</td>
+              <td>Praesens (Present)</td>
+              <td id="sentencePresentDe">Ich arbeite jeden Tag an ADAS-Projekten.</td>
+              <td id="sentencePresentEn">I work on ADAS projects every day.</td>
+            </tr>
+            <tr>
+              <td id="verbCellPast">arbeiten</td>
+              <td>Perfekt (Past)</td>
+              <td id="sentencePastDe">Ich habe gestern an einem ADAS-Projekt gearbeitet.</td>
+              <td id="sentencePastEn">I worked on an ADAS project yesterday.</td>
+            </tr>
+            <tr>
+              <td id="verbCellFuture">arbeiten</td>
+              <td>Futur I (Future)</td>
+              <td id="sentenceFutureDe">Ich werde morgen an einem ADAS-Projekt arbeiten.</td>
+              <td id="sentenceFutureEn">I will work on an ADAS project tomorrow.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="script-panel">
+      <h2>Verb List</h2>
+      <p class="status">English column uses the infinitive form (for example: "lachen" = "to laugh", not "laughing").</p>
+      <div class="result-card result-card-scroll">
+        <table id="verbListTable" class="conj-table" aria-label="100 regular German verbs">
+          <thead>
+            <tr>
+              <th>No.</th>
+              <th>Verb (Infinitiv)</th>
+              <th>English</th>
+              <th>ich-Form (Praesens)</th>
+            </tr>
+          </thead>
+          <tbody id="regularVerbListBody"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <script src="voice-playback.js"></script>
+  <script>
+    (function () {
+      const verbTable = document.getElementById("verbListTable");
+      const status = document.getElementById("verbSelectionStatus");
+      const verbCellPresent = document.getElementById("verbCellPresent");
+      const verbCellPast = document.getElementById("verbCellPast");
+      const verbCellFuture = document.getElementById("verbCellFuture");
+      const sentencePresentDe = document.getElementById("sentencePresentDe");
+      const sentencePastDe = document.getElementById("sentencePastDe");
+      const sentenceFutureDe = document.getElementById("sentenceFutureDe");
+      const sentencePresentEn = document.getElementById("sentencePresentEn");
+      const sentencePastEn = document.getElementById("sentencePastEn");
+      const sentenceFutureEn = document.getElementById("sentenceFutureEn");
+      const voiceLanguage = document.getElementById("regularVoiceLanguage");
+      const speedRange = document.getElementById("regularSpeedRange");
+      const speedValue = document.getElementById("regularSpeedValue");
+      const voicePause = document.getElementById("regularVoicePause");
+      const playPresentBtn = document.getElementById("regularPlayPresent");
+      const playPastBtn = document.getElementById("regularPlayPast");
+      const playFutureBtn = document.getElementById("regularPlayFuture");
+      const playAllBtn = document.getElementById("regularPlayAll");
+      const playAllPresentBtn = document.getElementById("regularPlayAllPresent");
+      const playAllPastBtn = document.getElementById("regularPlayAllPast");
+      const playAllFutureBtn = document.getElementById("regularPlayAllFuture");
+      const pauseResumeBtn = document.getElementById("regularPauseResumeVoice");
+      const stopVoiceBtn = document.getElementById("regularStopVoice");
+      const voiceStatus = document.getElementById("regularVoiceStatus");
+      const voiceController = window.createVoicePlaybackController({
+        statusEl: voiceStatus,
+        speedRangeEl: speedRange,
+        speedValueEl: speedValue,
+        pauseSelectEl: voicePause
+      });
+
+      if (!verbTable) {
+        return;
+      }
+
+      function getSentenceByTense(tenseKey, languageKey) {
+        if (tenseKey === "present") {
+          return languageKey === "de" ? sentencePresentDe.textContent.trim() : sentencePresentEn.textContent.trim();
+        }
+        if (tenseKey === "past") {
+          return languageKey === "de" ? sentencePastDe.textContent.trim() : sentencePastEn.textContent.trim();
+        }
+        return languageKey === "de" ? sentenceFutureDe.textContent.trim() : sentenceFutureEn.textContent.trim();
+      }
+
+      function getSpeechRate() {
+        return voiceController.getSpeechRate();
+      }
+
+      function getPauseBaseMs() {
+        return voiceController.getPauseBaseMs();
+      }
+
+      function speakSequence(lines, languageKey, options) {
+        voiceController.speakSequence(lines, languageKey, options);
+      }
+
+      function stopVoicePlayback(silent) {
+        voiceController.stop(silent);
+        syncPauseButton();
+      }
+
+      function syncPauseButton() {
+        if (pauseResumeBtn) {
+          pauseResumeBtn.textContent = voiceController.isPaused() ? "Resume" : "Pause";
+        }
+      }
+
+      function toPastParticiple(infinitive) {
+        const inseparablePrefixes = ["be", "emp", "ent", "er", "ge", "miss", "ver", "zer"];
+
+        let stem = infinitive;
+        if (infinitive.endsWith("en")) {
+          stem = infinitive.slice(0, -2);
+        } else if (infinitive.endsWith("n")) {
+          stem = infinitive.slice(0, -1);
+        }
+
+        if (infinitive.endsWith("ieren")) {
+          return stem + "t";
+        }
+
+        const needsEt =
+          /[dt]$/.test(stem) ||
+          (/[^aeiou](m|n)$/.test(stem) && !/(lm|rm)$/.test(stem));
+
+        const noGePrefix = inseparablePrefixes.some(function (prefix) {
+          return infinitive.startsWith(prefix);
+        });
+
+        const prefix = noGePrefix ? "" : "ge";
+        return prefix + stem + (needsEt ? "et" : "t");
+      }
+
+      function hashText(value) {
+        let hash = 0;
+        for (let i = 0; i < value.length; i += 1) {
+          hash = (hash * 31 + value.charCodeAt(i)) >>> 0;
+        }
+        return hash;
+      }
+
+      const scenarioTemplates = [
+        {
+          dePresentTail: "an CI/CD-Pipelines fuer ADAS-ECUs in Jenkins und CloudBees",
+          dePastObject: "die Build-Pipeline fuer ein Kamera-Release",
+          deFutureObject: "die Release-Automatisierung fuer die naechste ECU-Variante",
+          enContext: "in CI/CD pipelines for ADAS ECUs in Jenkins and CloudBees"
+        },
+        {
+          dePresentTail: "mehrere ECU-Varianten mit Bricks-Evo und Yocto",
+          dePastObject: "die Abhaengigkeiten fuer zwei Produktvarianten",
+          deFutureObject: "weitere Plattformvarianten mit sauberer Konfigurationskontrolle",
+          enContext: "for multi-variant ECU integration with Bricks-Evo and Yocto"
+        },
+        {
+          dePresentTail: "OTA-Pakete mit Signierung und Update-Regeln",
+          dePastObject: "ein signiertes OTA-Paket fuer ein ADAS-Zwischenrelease",
+          deFutureObject: "sichere OTA-Workflows fuer kommende Softwarestaende",
+          enContext: "in OTA packaging with signing and update rules"
+        },
+        {
+          dePresentTail: "HIL/SIL-Smoke-Tests fuer fruehe Integrationschecks",
+          dePastObject: "automatisierte Smoke-Tests im HIL-Labor",
+          deFutureObject: "die SIL-Validierung fuer neue Integrationsstufen",
+          enContext: "for HIL/SIL smoke testing and early integration checks"
+        },
+        {
+          dePresentTail: "Build-Fehler systematisch mit Logs und Trace-Daten",
+          dePastObject: "einen kritischen Integrationsfehler im Nightly-Build",
+          deFutureObject: "Root-Cause-Analysen fuer neue Build-Probleme",
+          enContext: "during systematic build debugging with logs and trace data"
+        },
+        {
+          dePresentTail: "Protokolle wie CAN, Ethernet und DoIP in Integrationsszenarien",
+          dePastObject: "die Kommunikationspfade zwischen ECU und Testsystem",
+          deFutureObject: "die Protokollvalidierung fuer neue Fahrzeugplattformen",
+          enContext: "in protocol validation for CAN, Ethernet, and DoIP"
+        },
+        {
+          dePresentTail: "Artefakte und Abhaengigkeiten im Artifactory-Flow",
+          dePastObject: "die Paketkette fuer reproduzierbare Builds",
+          deFutureObject: "eine robustere Artefaktstrategie fuer globale Teams",
+          enContext: "for artifact and dependency management in Artifactory"
+        },
+        {
+          dePresentTail: "ASPICE-konforme Integrationsdokumentation fuer Releases",
+          dePastObject: "die Integrationsdokumente fuer ein Audit",
+          deFutureObject: "klare Release-Dokumentation fuer kommende Meilensteine",
+          enContext: "for ASPICE-compliant integration documentation and releases"
+        }
+      ];
+
+      const neutralScenario = {
+        dePresentTail: "regelmaessig in meinem beruflichen Alltag",
+        enContext: "regularly in my professional routine"
+      };
+
+      const technicalVerbs = new Set([
+        "arbeiten", "machen", "lernen", "fragen", "sagen", "hoeren", "kaufen", "verkaufen", "zahlen",
+        "suchen", "brauchen", "benutzen", "verwenden", "erklaeren", "zeigen", "planen", "organisieren",
+        "testen", "kontrollieren", "messen", "rechnen", "addieren", "subtrahieren", "multiplizieren",
+        "dividieren", "programmieren", "speichern", "entfernen", "installieren", "aktualisieren", "starten",
+        "stoppen", "liefern", "bestellen", "beenden", "warten", "funktionieren", "blinken", "leuchten",
+        "telefonieren", "antworten", "mailen", "senden", "markieren", "notieren", "kopieren", "drucken"
+      ]);
+
+      function extractEnglishBase(englishText) {
+        const cleaned = englishText.replace(/^to\s+/i, "").trim();
+        return cleaned.split("/")[0].trim();
+      }
+
+      function englishPast(baseVerb) {
+        const irregular = {
+          be: "was",
+          become: "became",
+          begin: "began",
+          bring: "brought",
+          buy: "bought",
+          come: "came",
+          do: "did",
+          draw: "drew",
+          drink: "drank",
+          drive: "drove",
+          eat: "ate",
+          fall: "fell",
+          feel: "felt",
+          find: "found",
+          get: "got",
+          give: "gave",
+          go: "went",
+          have: "had",
+          hear: "heard",
+          keep: "kept",
+          know: "knew",
+          leave: "left",
+          make: "made",
+          meet: "met",
+          pay: "paid",
+          read: "read",
+          run: "ran",
+          say: "said",
+          see: "saw",
+          send: "sent",
+          sell: "sold",
+          sing: "sang",
+          sit: "sat",
+          speak: "spoke",
+          swim: "swam",
+          take: "took",
+          teach: "taught",
+          tell: "told",
+          think: "thought",
+          write: "wrote",
+          cost: "cost"
+        };
+
+        if (irregular[baseVerb]) {
+          return irregular[baseVerb];
+        }
+
+        if (baseVerb.endsWith("e")) {
+          return baseVerb + "d";
+        }
+
+        if (/[^aeiou]y$/.test(baseVerb)) {
+          return baseVerb.slice(0, -1) + "ied";
+        }
+
+        return baseVerb + "ed";
+      }
+
+      const customByVerb = {
+        arbeiten: { presentDe: "Ich arbeite taeglich an ADAS-ECU-Integrationen.", pastDe: "Ich habe letztes Jahr an mehreren ADAS-Integrationen gearbeitet.", futureDe: "Ich werde im naechsten Projekt wieder an ADAS-Integrationen arbeiten.", presentEn: "I work daily on ADAS ECU integrations.", pastEn: "I worked on several ADAS integrations last year.", futureEn: "I will work on ADAS integrations again in the next project." },
+        machen: { presentDe: "Ich mache die Build-Konfiguration fuer neue Plattformen.", pastDe: "Ich habe die Build-Konfiguration fuer die letzte Plattform gemacht.", futureDe: "Ich werde die Build-Konfiguration fuer die neue Plattform machen.", presentEn: "I do the build configuration for new platforms.", pastEn: "I did the build configuration for the last platform.", futureEn: "I will do the build configuration for the new platform." },
+        lernen: { presentDe: "Ich lerne regelmaessig neue Tools fuer CI/CD und Integration.", pastDe: "Ich habe in den letzten Monaten viel ueber Yocto gelernt.", futureDe: "Ich werde naechstes Quartal mehr ueber ROS2 lernen.", presentEn: "I regularly learn new tools for CI/CD and integration.", pastEn: "I learned a lot about Yocto in recent months.", futureEn: "I will learn more about ROS2 next quarter." },
+        spielen: { presentDe: "Ich spiele in meinem Team eine wichtige Rolle bei Integrationen.", pastDe: "Ich habe bei der letzten Release-Phase eine zentrale Rolle gespielt.", futureDe: "Ich werde auch im naechsten Release eine wichtige Rolle spielen.", presentEn: "I play an important role in my team during integrations.", pastEn: "I played a central role in the last release phase.", futureEn: "I will also play an important role in the next release." },
+        wohnen: { presentDe: "Ich wohne in Deutschland und arbeite in internationalen Projekten.", pastDe: "Ich habe frueher in einer anderen Stadt gewohnt.", futureDe: "Ich werde auch in Zukunft in Deutschland wohnen.", presentEn: "I live in Germany and work on international projects.", pastEn: "I lived in another city before.", futureEn: "I will continue to live in Germany in the future." },
+        leben: { presentDe: "Ich lebe einen strukturierten beruflichen Alltag mit klaren Prioritaeten.", pastDe: "Ich habe in den letzten Jahren in einem schnellen Projektumfeld gelebt.", futureDe: "Ich werde weiter in einem technischen und internationalen Umfeld leben.", presentEn: "I live a structured professional routine with clear priorities.", pastEn: "I lived in a fast-paced project environment in recent years.", futureEn: "I will continue to live in a technical and international environment." },
+        fragen: { presentDe: "Ich frage bei Unklarheiten fruehzeitig nach, um Risiken zu reduzieren.", pastDe: "Ich habe den Architekten nach den Schnittstellenanforderungen gefragt.", futureDe: "Ich werde das Team nach klaren Akzeptanzkriterien fragen.", presentEn: "I ask early when something is unclear to reduce risks.", pastEn: "I asked the architect about the interface requirements.", futureEn: "I will ask the team for clear acceptance criteria." },
+        sagen: { presentDe: "Ich sage offen, wenn ein Integrationsrisiko sichtbar wird.", pastDe: "Ich habe im Review klar gesagt, wo die Hauptprobleme liegen.", futureDe: "Ich werde fruehzeitig sagen, welche Themen priorisiert werden muessen.", presentEn: "I clearly say when an integration risk becomes visible.", pastEn: "I clearly said in the review where the main problems were.", futureEn: "I will say early which topics need priority." },
+        hoeren: { presentDe: "Ich hoere dem Team genau zu, bevor ich Entscheidungen treffe.", pastDe: "Ich habe im letzten Meeting wichtige Hinweise gehoert.", futureDe: "Ich werde weiterhin genau hoeren, was die Teams benoetigen.", presentEn: "I listen to the team carefully before making decisions.", pastEn: "I heard important feedback in the last meeting.", futureEn: "I will continue to listen carefully to what teams need." },
+        kaufen: { presentDe: "Ich kaufe nur Tools, wenn ein klarer Nutzen vorhanden ist.", pastDe: "Ich habe fuer ein Projekt zusaetzliche CI-Lizenzen gekauft.", futureDe: "Ich werde bei Bedarf weitere Testhardware kaufen.", presentEn: "I buy tools only when there is clear value.", pastEn: "I bought additional CI licenses for a project.", futureEn: "I will buy more test hardware when needed." },
+        verkaufen: { presentDe: "Ich verkaufe technische Ideen intern mit klaren Fakten.", pastDe: "Ich habe dem Management eine Optimierungsstrategie verkauft.", futureDe: "Ich werde weitere Automatisierungsideen intern verkaufen.", presentEn: "I sell technical ideas internally with clear facts.", pastEn: "I sold an optimization strategy to management.", futureEn: "I will sell more automation ideas internally." },
+        zahlen: { presentDe: "Wir zahlen auf Qualitaet und Stabilitaet der Releases ein.", pastDe: "Die Investition in Automatisierung hat sich schnell ausgezahlt.", futureDe: "Die neuen Quality Gates werden sich langfristig auszahlen.", presentEn: "We contribute to release quality and stability.", pastEn: "The automation investment paid off quickly.", futureEn: "The new quality gates will pay off in the long term." },
+        kosten: { presentDe: "Die Absicherung einer neuen ECU-Variante kostet heute viel Zeit.", pastDe: "Die Root-Cause-Analyse hat letzte Woche zwei Tage gekostet.", futureDe: "Die Integration der neuen Sensorik wird zusaetzliche Tests kosten.", presentEn: "Hardening a new ECU variant costs a lot of time today.", pastEn: "Root-cause analysis took two days last week.", futureEn: "Integrating the new sensor stack will require extra testing." },
+        suchen: { presentDe: "Ich suche proaktiv nach Engpaessen in der Build-Pipeline.", pastDe: "Ich habe im letzten Sprint nach der Fehlerursache gesucht.", futureDe: "Ich werde nach weiteren Optimierungspotenzialen suchen.", presentEn: "I proactively search for bottlenecks in the build pipeline.", pastEn: "I searched for the root cause in the last sprint.", futureEn: "I will search for further optimization potential." },
+        brauchen: { presentDe: "Ich brauche klare Anforderungen fuer stabile Integrationen.", pastDe: "Ich habe letzte Woche mehr Logdaten fuer die Analyse gebraucht.", futureDe: "Ich werde fuer die naechste Phase mehr Testabdeckung brauchen.", presentEn: "I need clear requirements for stable integrations.", pastEn: "I needed more log data for the analysis last week.", futureEn: "I will need more test coverage for the next phase." },
+        benutzen: { presentDe: "Ich benutze taeglich Jenkins, Docker und Artifactory.", pastDe: "Ich habe im letzten Projekt hauptsaechlich Yocto benutzt.", futureDe: "Ich werde in der neuen Plattform mehr Kubernetes benutzen.", presentEn: "I use Jenkins, Docker, and Artifactory every day.", pastEn: "I used Yocto mainly in the last project.", futureEn: "I will use more Kubernetes in the new platform." },
+        verwenden: { presentDe: "Ich verwende reproduzierbare Build-Methoden fuer sichere Releases.", pastDe: "Ich habe im Audit eine ASPICE-konforme Vorlage verwendet.", futureDe: "Ich werde fuer neue Teams standardisierte Workflows verwenden.", presentEn: "I use reproducible build methods for safe releases.", pastEn: "I used an ASPICE-compliant template in the audit.", futureEn: "I will use standardized workflows for new teams." },
+        kochen: { presentDe: "Ich koche privat gern, um nach intensiven Tagen abzuschalten.", pastDe: "Ich habe gestern nach der Arbeit gekocht.", futureDe: "Ich werde am Wochenende wieder kochen.", presentEn: "I enjoy cooking privately to unwind after intense days.", pastEn: "I cooked after work yesterday.", futureEn: "I will cook again on the weekend." },
+        putzen: { presentDe: "Ich putze Build-Skripte regelmaessig auf.", pastDe: "Ich habe letzte Woche alte Pipeline-Jobs geputzt.", futureDe: "Ich werde die CI-Konfiguration weiter putzen.", presentEn: "I clean up build scripts regularly.", pastEn: "I cleaned old pipeline jobs last week.", futureEn: "I will continue to clean the CI configuration." },
+        reinigen: { presentDe: "Ich reinige Testdaten vor jeder Regression.", pastDe: "Ich habe vor dem letzten Lauf die Datenbasis gereinigt.", futureDe: "Ich werde die Artefaktablaege vor dem Release reinigen.", presentEn: "I clean test data before each regression.", pastEn: "I cleaned the data baseline before the last run.", futureEn: "I will clean artifact storage before release." },
+        trocknen: { presentDe: "Nach Hardwaretests trocknen wir Komponenten sorgfaeltig.", pastDe: "Nach dem Umwelttest haben wir die Teile getrocknet.", futureDe: "Nach dem naechsten Testzyklus werden wir die Baugruppen trocknen.", presentEn: "After hardware tests, we dry components carefully.", pastEn: "After the environmental test, we dried the parts.", futureEn: "After the next test cycle, we will dry the assemblies." },
+        oeffnen: { presentDe: "Ich oeffne bei kritischen Fehlern sofort ein Ticket.", pastDe: "Ich habe gestern ein High-Priority-Ticket geoeffnet.", futureDe: "Ich werde fuer das neue Thema ein Ticket oeffnen.", presentEn: "I open a ticket immediately for critical failures.", pastEn: "I opened a high-priority ticket yesterday.", futureEn: "I will open a ticket for the new topic." },
+        erklaeren: { presentDe: "Ich erklaere komplexe Build-Themen verstaendlich.", pastDe: "Ich habe im letzten Review die Ursache klar erklaert.", futureDe: "Ich werde neuen Kollegen den Release-Flow erklaeren.", presentEn: "I explain complex build topics clearly.", pastEn: "I explained the root cause clearly in the last review.", futureEn: "I will explain the release flow to new colleagues." },
+        erzaehlen: { presentDe: "Ich erzaehle im Interview konkrete Projektbeispiele.", pastDe: "Ich habe im letzten Interview ueber CI/CD-Erfolge erzaehlt.", futureDe: "Ich werde im naechsten Gespraech mehr ueber OTA erzaehlen.", presentEn: "I tell concrete project examples in interviews.", pastEn: "I told about CI/CD successes in the last interview.", futureEn: "I will tell more about OTA in the next discussion." },
+        zeigen: { presentDe: "Ich zeige dem Team messbare Verbesserungen.", pastDe: "Ich habe im Monatsreport klare KPI-Verbesserungen gezeigt.", futureDe: "Ich werde im naechsten Review neue Metriken zeigen.", presentEn: "I show measurable improvements to the team.", pastEn: "I showed clear KPI improvements in the monthly report.", futureEn: "I will show new metrics in the next review." },
+        glauben: { presentDe: "Ich glaube an datenbasierte Entscheidungen in der Integration.", pastDe: "Ich habe von Anfang an an die Automatisierung geglaubt.", futureDe: "Ich werde weiter an kontinuierliche Verbesserung glauben.", presentEn: "I believe in data-driven decisions in integration.", pastEn: "I believed in automation from the beginning.", futureEn: "I will continue to believe in continuous improvement." },
+        hoffen: { presentDe: "Ich hoffe auf stabile Nightly-Builds ohne Blocker.", pastDe: "Ich habe beim letzten Release auf einen schnellen Hotfix gehofft.", futureDe: "Ich werde auf eine ruhige Release-Woche hoffen.", presentEn: "I hope for stable nightly builds without blockers.", pastEn: "I hoped for a quick hotfix in the last release.", futureEn: "I will hope for a calm release week." },
+        planen: { presentDe: "Ich plane Integrationsschritte mit klaren Abhaengigkeiten.", pastDe: "Ich habe den letzten Release-Zyklus detailliert geplant.", futureDe: "Ich werde den naechsten Meilenstein fruehzeitig planen.", presentEn: "I plan integration steps with clear dependencies.", pastEn: "I planned the last release cycle in detail.", futureEn: "I will plan the next milestone early." },
+        organisieren: { presentDe: "Ich organisiere Build- und Testaktivitaeten teamuebergreifend.", pastDe: "Ich habe den letzten Integrationstag organisiert.", futureDe: "Ich werde die kommende Release-Abstimmung organisieren.", presentEn: "I organize build and test activities across teams.", pastEn: "I organized the last integration day.", futureEn: "I will organize the upcoming release alignment." },
+        reservieren: { presentDe: "Ich reserviere frueh Testslots fuer HIL-Ressourcen.", pastDe: "Ich habe letzte Woche zusaetzliche Laborkapazitaet reserviert.", futureDe: "Ich werde fuer den naechsten Sprint weitere Testzeit reservieren.", presentEn: "I reserve test slots early for HIL resources.", pastEn: "I reserved additional lab capacity last week.", futureEn: "I will reserve more test time for the next sprint." },
+        buchen: { presentDe: "Ich buche regelmaessig Termine fuer technische Abstimmungen.", pastDe: "Ich habe fuer den letzten Workshop einen Raum gebucht.", futureDe: "Ich werde fuer das naechste Review einen Slot buchen.", presentEn: "I regularly book sessions for technical alignment.", pastEn: "I booked a room for the last workshop.", futureEn: "I will book a slot for the next review." },
+        reisen: { presentDe: "Ich reise bei Bedarf zu Standorten fuer Integrationsunterstuetzung.", pastDe: "Ich bin letztes Jahr fuer ein Projekt nach Ulm gereist.", futureDe: "Ich werde fuer neue Programme wieder reisen.", presentEn: "I travel to sites when integration support is needed.", pastEn: "I traveled to Ulm last year for a project.", futureEn: "I will travel again for new programs." },
+        wandern: { presentDe: "Ich wandere am Wochenende, um den Kopf frei zu bekommen.", pastDe: "Ich bin letzten Monat mit Freunden gewandert.", futureDe: "Ich werde naechsten Monat wieder wandern.", presentEn: "I hike on weekends to clear my head.", pastEn: "I hiked with friends last month.", futureEn: "I will hike again next month." },
+        trainieren: { presentDe: "Ich trainiere kontinuierlich meine Problemloesungsfaehigkeiten.", pastDe: "Ich habe mein Team im letzten Quartal trainiert.", futureDe: "Ich werde neue Kollegen zu CI/CD trainieren.", presentEn: "I continuously train my problem-solving skills.", pastEn: "I trained my team in the last quarter.", futureEn: "I will train new colleagues on CI/CD." },
+        proben: { presentDe: "Ich probe wichtige Praesentationen vor Kundenmeetings.", pastDe: "Ich habe die letzte Architekturpraesentation geprobt.", futureDe: "Ich werde das naechste Interviewgespraech proben.", presentEn: "I rehearse important presentations before customer meetings.", pastEn: "I rehearsed the last architecture presentation.", futureEn: "I will rehearse the next interview discussion." },
+        tanzen: { presentDe: "Ich tanze gelegentlich, um nach stressigen Tagen zu entspannen.", pastDe: "Ich habe am Wochenende auf einer Feier getanzt.", futureDe: "Ich werde bei der naechsten Teamfeier wieder tanzen.", presentEn: "I dance occasionally to relax after stressful days.", pastEn: "I danced at a celebration on the weekend.", futureEn: "I will dance again at the next team celebration." },
+        lachen: { presentDe: "Ich lache oft mit dem Team, wenn wir einen schwierigen Fehler loesen.", pastDe: "Nach dem erfolgreichen Nightly-Fix haben wir gelacht.", futureDe: "Beim naechsten stabilen Release werde ich wieder lachen.", presentEn: "I often laugh with the team when we solve a difficult issue.", pastEn: "After the successful nightly fix, we laughed.", futureEn: "At the next stable release, I will laugh again." },
+        grinsen: { presentDe: "Ich grinse, wenn ein Integrationsfall endlich stabil laeuft.", pastDe: "Nach der Root-Cause-Analyse habe ich gegrinst.", futureDe: "Nach dem naechsten Milestone werde ich sicher grinsen.", presentEn: "I grin when an integration case finally runs stably.", pastEn: "After root-cause analysis, I grinned.", futureEn: "After the next milestone, I will definitely grin." },
+        weinen: { presentDe: "Ich weine nicht bei Build-Fehlern; ich analysiere sie systematisch.", pastDe: "Frueher habe ich bei harten Deadlines fast geweint.", futureDe: "Auch unter Druck werde ich nicht weinen.", presentEn: "I do not cry over build failures; I analyze them systematically.", pastEn: "I almost cried under hard deadlines in the past.", futureEn: "I will not cry even under pressure." },
+        malen: { presentDe: "Ich male in meiner Freizeit, um kreativ zu bleiben.", pastDe: "Ich habe letztes Wochenende ein Bild gemalt.", futureDe: "Ich werde naechsten Monat wieder malen.", presentEn: "I paint in my free time to stay creative.", pastEn: "I painted a picture last weekend.", futureEn: "I will paint again next month." },
+        zeichnen: { presentDe: "Ich zeichne oft Architekturablaeufe fuer Diskussionen.", pastDe: "Ich habe fuer das letzte Review ein Diagramm gezeichnet.", futureDe: "Ich werde fuer das neue Team ein Diagramm zeichnen.", presentEn: "I often draw architecture flows for discussions.", pastEn: "I drew a diagram for the last review.", futureEn: "I will draw a diagram for the new team." },
+        basteln: { presentDe: "Ich bastle gern kleine Prototypen fuer Ideenvalidierung.", pastDe: "Ich habe fuer eine Demo einen Prototyp gebastelt.", futureDe: "Ich werde fuer die naechste Praesentation wieder etwas basteln.", presentEn: "I like building small prototypes for idea validation.", pastEn: "I built a prototype for a demo.", futureEn: "I will build something again for the next presentation." },
+        sammeln: { presentDe: "Ich sammle Metriken, um Verbesserungen messbar zu machen.", pastDe: "Ich habe im letzten Quartal viele Pipeline-Daten gesammelt.", futureDe: "Ich werde weitere KPI-Daten sammeln.", presentEn: "I collect metrics to make improvements measurable.", pastEn: "I collected extensive pipeline data in the last quarter.", futureEn: "I will collect more KPI data." },
+        ordnen: { presentDe: "Ich ordne Aufgaben nach Risiko und Wirkung.", pastDe: "Ich habe offene Themen vor dem Release geordnet.", futureDe: "Ich werde die Backlog-Prioritaeten neu ordnen.", presentEn: "I arrange tasks by risk and impact.", pastEn: "I organized open topics before release.", futureEn: "I will reorder backlog priorities." },
+        sortieren: { presentDe: "Ich sortiere Fehler nach Kritikalitaet und Verantwortlichkeit.", pastDe: "Ich habe gestern die offenen Defects sortiert.", futureDe: "Ich werde die Ticketliste fuer den naechsten Sprint sortieren.", presentEn: "I sort issues by criticality and ownership.", pastEn: "I sorted open defects yesterday.", futureEn: "I will sort the ticket list for the next sprint." },
+        markieren: { presentDe: "Ich markiere kritische Punkte in der Release-Checkliste.", pastDe: "Ich habe im letzten Review alle Blocker markiert.", futureDe: "Ich werde neue Risiken frueh markieren.", presentEn: "I mark critical points in the release checklist.", pastEn: "I marked all blockers in the last review.", futureEn: "I will mark new risks early." },
+        notieren: { presentDe: "Ich notiere Entscheidungen sofort, damit nichts verloren geht.", pastDe: "Ich habe die wichtigsten Beschluesse notiert.", futureDe: "Ich werde offene Punkte nach dem Call notieren.", presentEn: "I note decisions immediately so nothing gets lost.", pastEn: "I noted the most important decisions.", futureEn: "I will note open points after the call." },
+        kopieren: { presentDe: "Ich kopiere nur bewaehrte Vorlagen zwischen Projekten.", pastDe: "Ich habe eine stabile Pipeline-Vorlage kopiert.", futureDe: "Ich werde die aktualisierte Vorlage weiter kopieren.", presentEn: "I copy only proven templates between projects.", pastEn: "I copied a stable pipeline template.", futureEn: "I will copy the updated template further." },
+        drucken: { presentDe: "Ich drucke nur notwendige Unterlagen fuer Audits.", pastDe: "Ich habe die Audit-Dokumente gestern gedruckt.", futureDe: "Ich werde die finale Checkliste drucken.", presentEn: "I print only necessary documents for audits.", pastEn: "I printed the audit documents yesterday.", futureEn: "I will print the final checklist." },
+        senden: { presentDe: "Ich sende taeglich Statusupdates an Stakeholder.", pastDe: "Ich habe den Build-Report gestern gesendet.", futureDe: "Ich werde den naechsten Fortschrittsbericht senden.", presentEn: "I send daily status updates to stakeholders.", pastEn: "I sent the build report yesterday.", futureEn: "I will send the next progress report." },
+        mailen: { presentDe: "Ich maile kritische Informationen transparent an alle Beteiligten.", pastDe: "Ich habe dem Kunden die Release-Details gemailt.", futureDe: "Ich werde das Protokoll nach dem Meeting mailen.", presentEn: "I email critical information transparently to stakeholders.", pastEn: "I emailed release details to the customer.", futureEn: "I will email the minutes after the meeting." },
+        telefonieren: { presentDe: "Ich telefoniere regelmaessig mit globalen Teams.", pastDe: "Ich habe gestern mit dem Testleiter telefoniert.", futureDe: "Ich werde morgen mit dem Kunden telefonieren.", presentEn: "I regularly call global teams.", pastEn: "I called the test lead yesterday.", futureEn: "I will call the customer tomorrow." },
+        antworten: { presentDe: "Ich antworte schnell auf kritische Integrationsfragen.", pastDe: "Ich habe im letzten Incident sofort geantwortet.", futureDe: "Ich werde auch kuenftig schnell antworten.", presentEn: "I respond quickly to critical integration questions.", pastEn: "I responded immediately in the last incident.", futureEn: "I will continue to respond quickly." },
+        besuchen: { presentDe: "Ich besuche regelmaessig technische Workshops.", pastDe: "Ich habe letztes Jahr mehrere Konferenzen besucht.", futureDe: "Ich werde naechsten Monat ein Training besuchen.", presentEn: "I regularly attend technical workshops.", pastEn: "I attended several conferences last year.", futureEn: "I will attend a training next month." },
+        testen: { presentDe: "Ich teste Integrationen frueh, um spaete Fehler zu vermeiden.", pastDe: "Ich habe die neue Pipeline vor dem Rollout getestet.", futureDe: "Ich werde die kommende Version intensiv testen.", presentEn: "I test integrations early to avoid late failures.", pastEn: "I tested the new pipeline before rollout.", futureEn: "I will test the upcoming version intensively." },
+        kontrollieren: { presentDe: "Ich kontrolliere Build-Qualitaet mit klaren Gates.", pastDe: "Ich habe die Release-Pakete vor Auslieferung kontrolliert.", futureDe: "Ich werde die neuen Artefakte vor der Freigabe kontrollieren.", presentEn: "I control build quality with clear gates.", pastEn: "I checked release packages before delivery.", futureEn: "I will check new artifacts before approval." },
+        messen: { presentDe: "Ich messe Build-Zeiten und Fehlerraten kontinuierlich.", pastDe: "Ich habe im letzten Quartal klare Verbesserungen gemessen.", futureDe: "Ich werde die Wirkung der Optimierungen messen.", presentEn: "I measure build times and failure rates continuously.", pastEn: "I measured clear improvements in the last quarter.", futureEn: "I will measure the impact of optimizations." },
+        rechnen: { presentDe: "Ich rechne in der Planung mit Reserve fuer Risiken.", pastDe: "Ich habe im letzten Release mit zwei Tagen Reserve gerechnet.", futureDe: "Ich werde wieder konservativ rechnen.", presentEn: "I calculate plans with reserve for risks.", pastEn: "I calculated with a two-day reserve in the last release.", futureEn: "I will calculate conservatively again." },
+        addieren: { presentDe: "Ich addiere Aufwandsschaetzungen aus mehreren Teams.", pastDe: "Ich habe die Aufwaende aller Pakete addiert.", futureDe: "Ich werde neue Schaetzungen im Plan addieren.", presentEn: "I add effort estimates from multiple teams.", pastEn: "I added efforts for all packages.", futureEn: "I will add new estimates to the plan." },
+        subtrahieren: { presentDe: "Ich subtrahiere unnoetige Schritte aus der Pipeline.", pastDe: "Ich habe letzte Woche manuelle Schritte subtrahiert.", futureDe: "Ich werde weitere Wartezeiten subtrahieren.", presentEn: "I subtract unnecessary steps from the pipeline.", pastEn: "I removed manual steps last week.", futureEn: "I will remove more waiting time." },
+        multiplizieren: { presentDe: "Ich multipliziere die Testabdeckung ueber mehrere Varianten.", pastDe: "Ich habe den Nutzen der Automatisierung multipliziert.", futureDe: "Ich werde den Effekt neuer Standards weiter multiplizieren.", presentEn: "I multiply test coverage across variants.", pastEn: "I multiplied the benefit of automation.", futureEn: "I will further multiply the effect of new standards." },
+        dividieren: { presentDe: "Ich dividiere komplexe Probleme in klare Teilschritte.", pastDe: "Ich habe den grossen Incident in kleine Aufgaben dividiert.", futureDe: "Ich werde die Migration in handhabbare Pakete dividieren.", presentEn: "I divide complex problems into clear sub-steps.", pastEn: "I divided the major incident into small tasks.", futureEn: "I will divide the migration into manageable packages." },
+        programmieren: { presentDe: "Ich programmiere Automatisierungstools in Python und Shell.", pastDe: "Ich habe ein Tool fuer Build-Analyse programmiert.", futureDe: "Ich werde weitere Skripte fuer Release-Checks programmieren.", presentEn: "I program automation tools in Python and shell.", pastEn: "I programmed a tool for build analysis.", futureEn: "I will program more scripts for release checks." },
+        speichern: { presentDe: "Ich speichere wichtige Build-Artefakte versioniert.", pastDe: "Ich habe die Logs des letzten Incidents gespeichert.", futureDe: "Ich werde die neuen Reports automatisch speichern.", presentEn: "I store important build artifacts with versioning.", pastEn: "I stored logs from the last incident.", futureEn: "I will store new reports automatically." },
+        entfernen: { presentDe: "Ich entferne veraltete Jobs aus der CI-Landschaft.", pastDe: "Ich habe letzte Woche redundante Schritte entfernt.", futureDe: "Ich werde weitere Flaschenhaelse entfernen.", presentEn: "I remove outdated jobs from the CI landscape.", pastEn: "I removed redundant steps last week.", futureEn: "I will remove more bottlenecks." },
+        installieren: { presentDe: "Ich installiere neue Toolchains fuer Zielplattformen.", pastDe: "Ich habe die CI-Umgebung neu installiert.", futureDe: "Ich werde zusaetzliche Testagenten installieren.", presentEn: "I install new toolchains for target platforms.", pastEn: "I reinstalled the CI environment.", futureEn: "I will install additional test agents." },
+        aktualisieren: { presentDe: "Ich aktualisiere regelmaessig Build-Abhaengigkeiten.", pastDe: "Ich habe letzte Woche die Baseline aktualisiert.", futureDe: "Ich werde vor dem Release alle Tools aktualisieren.", presentEn: "I update build dependencies regularly.", pastEn: "I updated the baseline last week.", futureEn: "I will update all tools before release." },
+        starten: { presentDe: "Ich starte taeglich Build- und Testlaeufe.", pastDe: "Ich habe den Nightly-Build gestern gestartet.", futureDe: "Ich werde den Validierungslauf morgen starten.", presentEn: "I start build and test runs daily.", pastEn: "I started the nightly build yesterday.", futureEn: "I will start the validation run tomorrow." },
+        stoppen: { presentDe: "Ich stoppe fehlerhafte Deployments sofort.", pastDe: "Ich habe den problematischen Rollout gestoppt.", futureDe: "Ich werde bei Bedarf den naechsten Rollout stoppen.", presentEn: "I stop faulty deployments immediately.", pastEn: "I stopped the problematic rollout.", futureEn: "I will stop the next rollout if needed." },
+        parken: { presentDe: "Ich parke offene Nebenthemen sichtbar im Teamboard.", pastDe: "Ich habe ein nicht kritisches Thema geparkt.", futureDe: "Ich werde waehrend des Releases Nebenthemen parken.", presentEn: "I park open side topics visibly on the team board.", pastEn: "I parked a non-critical topic.", futureEn: "I will park side topics during release." },
+        tanken: { presentDe: "Ich tanke regelmaessig Energie durch Sport und Pausen.", pastDe: "Ich habe am Wochenende neue Energie getankt.", futureDe: "Ich werde vor der naechsten Peak-Phase Energie tanken.", presentEn: "I regularly recharge through exercise and breaks.", pastEn: "I recharged over the weekend.", futureEn: "I will recharge before the next peak phase." },
+        bremsen: { presentDe: "Ich bremse risikoreiche Aenderungen kurz vor dem Release.", pastDe: "Ich habe einen instabilen Merge rechtzeitig gebremst.", futureDe: "Ich werde Last-Minute-Risiken bremsen.", presentEn: "I slow high-risk changes shortly before release.", pastEn: "I slowed an unstable merge in time.", futureEn: "I will slow last-minute risks." },
+        lenken: { presentDe: "Ich lenke Integrationsaktivitaeten mit klaren Prioritaeten.", pastDe: "Ich habe das Team durch eine kritische Phase gelenkt.", futureDe: "Ich werde das naechste Programm strukturiert lenken.", presentEn: "I steer integration activities with clear priorities.", pastEn: "I steered the team through a critical phase.", futureEn: "I will steer the next program in a structured way." },
+        kleben: { presentDe: "Ich klebe wichtige Notizen sichtbar an mein Taskboard.", pastDe: "Ich habe im Workshop zentrale Aufgaben ans Board geklebt.", futureDe: "Ich werde die neue Roadmap sichtbar kleben.", presentEn: "I stick important notes visibly on my task board.", pastEn: "I stuck key tasks on the board in the workshop.", futureEn: "I will stick the new roadmap visibly." },
+        falten: { presentDe: "Ich falte komplexe Themen in einfachere Teilaufgaben.", pastDe: "Ich habe den Integrationsplan in kleine Pakete gefaltet.", futureDe: "Ich werde das neue Vorhaben in Schritte falten.", presentEn: "I fold complex topics into simpler sub-tasks.", pastEn: "I folded the integration plan into small packages.", futureEn: "I will fold the new initiative into steps." },
+        packen: { presentDe: "Ich packe Release-Artefakte sauber fuer Auslieferungen.", pastDe: "Ich habe das letzte OTA-Paket erfolgreich gepackt.", futureDe: "Ich werde die neue Version wieder reproduzierbar packen.", presentEn: "I package release artifacts cleanly for delivery.", pastEn: "I packaged the last OTA bundle successfully.", futureEn: "I will package the new version reproducibly again." },
+        liefern: { presentDe: "Ich liefere stabile Integrationen termingerecht.", pastDe: "Ich habe das letzte Release puenktlich geliefert.", futureDe: "Ich werde auch den naechsten Meilenstein zuverlaessig liefern.", presentEn: "I deliver stable integrations on time.", pastEn: "I delivered the last release on schedule.", futureEn: "I will reliably deliver the next milestone." },
+        bestellen: { presentDe: "Ich bestelle Testhardware nur nach klarer Bedarfspruefung.", pastDe: "Ich habe letzte Woche neue Adapter bestellt.", futureDe: "Ich werde fuer das neue Labor weitere Komponenten bestellen.", presentEn: "I order test hardware only after clear need checks.", pastEn: "I ordered new adapters last week.", futureEn: "I will order additional components for the new lab." },
+        mieten: { presentDe: "Wir mieten bei Bedarf zusaetzliche Testkapazitaet in der Cloud.", pastDe: "Wir haben fuer Lasttests mehr Rechenzeit gemietet.", futureDe: "Wir werden bei Spitzenlast erneut Kapazitaet mieten.", presentEn: "We rent additional cloud test capacity when needed.", pastEn: "We rented extra compute time for load tests.", futureEn: "We will rent extra capacity again under peak load." },
+        vermieten: { presentDe: "Wir vermieten interne Best Practices als Templates an andere Teams.", pastDe: "Wir haben unser Pipeline-Template an ein Partnerteam vermietet.", futureDe: "Wir werden weitere Loesungen intern vermieten.", presentEn: "We provide internal best practices as templates to other teams.", pastEn: "We provided our pipeline template to a partner team.", futureEn: "We will provide more solutions internally." },
+        beenden: { presentDe: "Ich beende Aufgaben erst mit erfuellter Definition-of-Done.", pastDe: "Ich habe den letzten Integrationszyklus erfolgreich beendet.", futureDe: "Ich werde den aktuellen Blocker heute beenden.", presentEn: "I finish tasks only when definition of done is met.", pastEn: "I successfully finished the last integration cycle.", futureEn: "I will finish the current blocker today." },
+        feiern: { presentDe: "Wir feiern kleine Erfolge, um Motivation hochzuhalten.", pastDe: "Wir haben den erfolgreichen Release gemeinsam gefeiert.", futureDe: "Wir werden den naechsten Meilenstein ebenfalls feiern.", presentEn: "We celebrate small wins to keep motivation high.", pastEn: "We celebrated the successful release together.", futureEn: "We will celebrate the next milestone as well." },
+        warten: { presentDe: "Ich warte nicht passiv, sondern bereite naechste Schritte vor.", pastDe: "Ich habe auf die finalen Testdaten gewartet.", futureDe: "Ich werde auf die Freigabe des Kunden warten.", presentEn: "I do not wait passively; I prepare next steps.", pastEn: "I waited for final test data.", futureEn: "I will wait for customer approval." },
+        dauern: { presentDe: "Ein kompletter Nightly-Build dauert mehrere Stunden.", pastDe: "Die letzte Vollintegration hat laenger gedauert.", futureDe: "Mit besserem Caching wird die Pipeline kuerzer dauern.", presentEn: "A full nightly build takes several hours.", pastEn: "The last full integration took longer.", futureEn: "With better caching, the pipeline will take less time." },
+        passieren: { presentDe: "Bei der ECU-Integration passieren kleine Fehler oft in Schnittstellen.", pastDe: "Im letzten Sprint ist ein kritischer Fehler passiert.", futureDe: "Mit staerkeren Checks wird das nicht wieder passieren.", presentEn: "Small interface issues often happen during ECU integration.", pastEn: "A critical issue happened last sprint.", futureEn: "With stronger checks, it will not happen again." },
+        funktionieren: { presentDe: "Die CI/CD-Kette funktioniert stabil fuer unsere Releases.", pastDe: "Nach dem Fix hat die OTA-Signierung wieder funktioniert.", futureDe: "Mit neuen Agenten wird die Pipeline robuster funktionieren.", presentEn: "The CI/CD chain works reliably for our releases.", pastEn: "After the fix, OTA signing worked again.", futureEn: "With new agents, the pipeline will work more robustly." },
+        regnen: { presentDe: "Bei Regen testen wir Kamera-Performance besonders intensiv.", pastDe: "Gestern hat es beim Strassentest geregnet.", futureDe: "Morgen wird es wieder regnen, daher planen wir weitere Tests.", presentEn: "In rain, we test camera performance more intensively.", pastEn: "It rained during yesterday's road test.", futureEn: "It will rain again tomorrow, so we planned more tests." },
+        schneien: { presentDe: "Wenn es schneit, pruefen wir Sensorfusion unter Winterbedingungen.", pastDe: "Letzten Monat hat es waehrend der Validierung stark geschneit.", futureDe: "Im Winter wird es wieder schneien, daher planen wir saisonale Tests.", presentEn: "When it snows, we verify sensor fusion in winter conditions.", pastEn: "It snowed heavily during validation last month.", futureEn: "It will snow again in winter, so we plan seasonal tests." },
+        blinken: { presentDe: "Im HIL-Aufbau blinken Status-LEDs waehrend der Diagnose.", pastDe: "Beim letzten Test haben die Anzeigen korrekt geblinkt.", futureDe: "Nach dem Update werden die Warnanzeigen erneut blinken.", presentEn: "In the HIL setup, status LEDs blink during diagnostics.", pastEn: "In the last test, the indicators blinked correctly.", futureEn: "After the update, warning indicators will blink again." },
+        leuchten: { presentDe: "Bei stabilen Builds leuchtet die Freigabeanzeige im Dashboard gruener.", pastDe: "Nach der Fehlerbehebung hat die Build-Ampel gruen geleuchtet.", futureDe: "Mit besseren Gates wird die Anzeige konstanter leuchten.", presentEn: "For stable builds, the release indicator glows greener in the dashboard.", pastEn: "After the fix, the build indicator glowed green.", futureEn: "With better gates, the indicator will glow more consistently." },
+        klingeln: { presentDe: "Bei kritischen Build-Fehlern klingeln die Alerts sofort.", pastDe: "Heute Morgen hat der Alarm frueh geklingelt.", futureDe: "Bei der naechsten Stoerung werden die Alarme wieder klingeln.", presentEn: "For critical build failures, alerts ring immediately.", pastEn: "This morning, the alarm rang early.", futureEn: "For the next incident, the alarms will ring again." },
+        rauchen: { presentDe: "Ich rauche nicht und halte gesunde Routinen ein.", pastDe: "Ich habe frueher gelegentlich geraucht, aber aufgehoert.", futureDe: "Ich werde weiterhin nicht rauchen.", presentEn: "I do not smoke and keep healthy routines.", pastEn: "I smoked occasionally before, but I stopped.", futureEn: "I will continue not to smoke." },
+        atmen: { presentDe: "Ich atme vor kritischen Meetings bewusst tief durch.", pastDe: "Ich habe vor dem letzten Review ruhig geatmet.", futureDe: "Ich werde in Stresssituationen weiter ruhig atmen.", presentEn: "I breathe deeply before critical meetings.", pastEn: "I breathed calmly before the last review.", futureEn: "I will continue to breathe calmly in stressful situations." },
+        duschen: { presentDe: "Ich dusche morgens, bevor mein Arbeitstag beginnt.", pastDe: "Ich habe vor dem Reisetag frueh geduscht.", futureDe: "Ich werde morgen wieder frueh duschen.", presentEn: "I shower in the morning before my workday starts.", pastEn: "I showered early before the travel day.", futureEn: "I will shower early again tomorrow." },
+        baden: { presentDe: "Ich bade selten, aber manchmal zur Entspannung.", pastDe: "Ich habe am Wochenende zur Erholung gebadet.", futureDe: "Ich werde nach der naechsten intensiven Phase wieder baden.", presentEn: "I bathe rarely, but sometimes for relaxation.", pastEn: "I bathed for recovery on the weekend.", futureEn: "I will bathe again after the next intense phase." },
+        spazieren: { presentDe: "Ich spaziere in der Mittagspause, um den Kopf frei zu bekommen.", pastDe: "Ich bin gestern nach dem Meeting spaziert.", futureDe: "Ich werde morgen wieder in der Pause spazieren.", presentEn: "I walk during lunch break to clear my head.", pastEn: "I walked after the meeting yesterday.", futureEn: "I will walk again tomorrow during the break." },
+        joggen: { presentDe: "Ich jogge regelmaessig, um fit und fokussiert zu bleiben.", pastDe: "Ich bin am Wochenende zehn Kilometer gejoggt.", futureDe: "Ich werde vor dem naechsten Grossprojekt wieder joggen.", presentEn: "I jog regularly to stay fit and focused.", pastEn: "I jogged ten kilometers on the weekend.", futureEn: "I will jog again before the next major project." },
+        campen: { presentDe: "Ich campe gelegentlich, um Abstand vom Bildschirm zu bekommen.", pastDe: "Ich habe letzten Sommer mit Freunden gecampt.", futureDe: "Ich werde im naechsten Urlaub wieder campen.", presentEn: "I camp occasionally to get away from screens.", pastEn: "I camped with friends last summer.", futureEn: "I will camp again in the next vacation." },
+        surfen: { presentDe: "Ich surfe manchmal am Wochenende als Ausgleich.", pastDe: "Ich habe im letzten Urlaub am Meer gesurft.", futureDe: "Ich werde im Sommer wieder surfen.", presentEn: "I surf sometimes on weekends as balance.", pastEn: "I surfed at the sea in my last vacation.", futureEn: "I will surf again in summer." },
+        chatten: { presentDe: "Ich chatte taeglich mit Test- und Integrationskollegen zu Build-Themen.", pastDe: "Ich habe gestern mit dem Team zu einem DoIP-Fehler gechattet.", futureDe: "Ich werde morgen mit dem Release-Team zur Hotfix-Planung chatten.", presentEn: "I chat daily with test and integration colleagues about build topics.", pastEn: "Yesterday I chatted with the team about a DoIP issue.", futureEn: "Tomorrow I will chat with the release team about hotfix planning." }
+      };
+
+      let activeRow = null;
+
+      function getSentencesFromRow(row) {
+        const cells = row.querySelectorAll("td");
+        if (cells.length < 4) {
+          return null;
+        }
+
+        const infinitive = cells[1].textContent.trim();
+        const english = cells[2].textContent.trim();
+        const englishBase = extractEnglishBase(english);
+        const englishPastVerb = englishPast(englishBase);
+        const ichForm = cells[3].textContent.trim();
+        const pastParticiple = toPastParticiple(infinitive);
+        const scenario = technicalVerbs.has(infinitive)
+          ? scenarioTemplates[hashText(infinitive) % scenarioTemplates.length]
+          : neutralScenario;
+        const custom = customByVerb[infinitive];
+
+        if (custom) {
+          return {
+            infinitive: infinitive,
+            english: english,
+            presentDe: custom.presentDe,
+            pastDe: custom.pastDe,
+            futureDe: custom.futureDe,
+            presentEn: custom.presentEn,
+            pastEn: custom.pastEn,
+            futureEn: custom.futureEn
+          };
+        }
+
+        return {
+          infinitive: infinitive,
+          english: english,
+          presentDe: ichForm + " " + scenario.dePresentTail + ".",
+          pastDe: "Ich habe im letzten Projekt " + pastParticiple + ".",
+          futureDe: "Ich werde im naechsten Projekt " + infinitive + ".",
+          presentEn: "I " + englishBase + " " + scenario.enContext + ".",
+          pastEn: "I " + englishPastVerb + " in the last project phase.",
+          futureEn: "I will " + englishBase + " in the next project phase."
+        };
+      }
+
+      function applyVerbFromRow(row) {
+        const sentences = getSentencesFromRow(row);
+        if (!sentences) {
+          return;
+        }
+
+        verbCellPresent.textContent = sentences.infinitive;
+        verbCellPast.textContent = sentences.infinitive;
+        verbCellFuture.textContent = sentences.infinitive;
+
+        sentencePresentDe.textContent = sentences.presentDe;
+        sentencePastDe.textContent = sentences.pastDe;
+        sentenceFutureDe.textContent = sentences.futureDe;
+
+        sentencePresentEn.textContent = sentences.presentEn;
+        sentencePastEn.textContent = sentences.pastEn;
+        sentenceFutureEn.textContent = sentences.futureEn;
+
+        if (activeRow) {
+          activeRow.style.background = "";
+        }
+        activeRow = row;
+        activeRow.style.background = "#fff5db";
+
+        status.textContent = "Selected verb: " + sentences.infinitive + " (" + sentences.english + ")";
+      }
+
+      function playAllByTense(tenseKey) {
+        const languageKey = voiceLanguage ? voiceLanguage.value : "de";
+        const valueKey = tenseKey + (languageKey === "de" ? "De" : "En");
+        const entries = Array.from(verbTable.querySelectorAll("tbody tr")).map(function (row) {
+          const sentences = getSentencesFromRow(row);
+          if (!sentences || !sentences[valueKey] || !sentences[valueKey].trim()) {
+            return null;
+          }
+          return {
+            row: row,
+            line: sentences[valueKey]
+          };
+        }).filter(function (entry) {
+          return Boolean(entry);
+        });
+
+        const lines = entries.map(function (entry) {
+          return entry.line;
+        });
+
+        if (!lines.length) {
+          voiceStatus.textContent = "No lines found for this tense category.";
+          return;
+        }
+
+        const tenseName = tenseKey.charAt(0).toUpperCase() + tenseKey.slice(1);
+        voiceStatus.textContent = "Playing all " + tenseName + " lines in " + (languageKey === "de" ? "German" : "English") + ".";
+        speakSequence(lines, languageKey, {
+          onItemStart: function (lineIndex) {
+            const entry = entries[lineIndex];
+            if (entry && entry.row) {
+              applyVerbFromRow(entry.row);
+            }
+          }
+        });
+      }
+
+      function getActiveVerbRow() {
+        return activeRow || getRows()[0] || null;
+      }
+
+      function playTense(tenseKey) {
+        const row = getActiveVerbRow();
+        if (!row) {
+          voiceStatus.textContent = "No verb selected.";
+          return;
+        }
+
+        const sentences = getSentencesFromRow(row);
+        if (!sentences) {
+          voiceStatus.textContent = "Unable to build the selected verb lines.";
+          return;
+        }
+
+        const languageKey = voiceLanguage ? voiceLanguage.value : "de";
+        const valueKey = tenseKey + (languageKey === "de" ? "De" : "En");
+        const line = sentences[valueKey];
+
+        if (!line) {
+          voiceStatus.textContent = "No line found for this tense.";
+          return;
+        }
+
+        voiceStatus.textContent = "Playing " + tenseKey + " for " + sentences.infinitive + ".";
+        syncPauseButton();
+        speakSequence([line], languageKey, {
+          onItemStart: function () {
+            applyVerbFromRow(row);
+          }
+        });
+      }
+
+      function playAllTenses() {
+        const row = getActiveVerbRow();
+        if (!row) {
+          voiceStatus.textContent = "No verb selected.";
+          return;
+        }
+
+        const sentences = getSentencesFromRow(row);
+        if (!sentences) {
+          voiceStatus.textContent = "Unable to build the selected verb lines.";
+          return;
+        }
+
+        const languageKey = voiceLanguage ? voiceLanguage.value : "de";
+        const lines = [
+          languageKey === "de" ? sentences.presentDe : sentences.presentEn,
+          languageKey === "de" ? sentences.pastDe : sentences.pastEn,
+          languageKey === "de" ? sentences.futureDe : sentences.futureEn
+        ].filter(function (line) {
+          return Boolean(line && line.trim());
+        });
+
+        voiceStatus.textContent = "Playing all tenses for " + sentences.infinitive + ".";
+        syncPauseButton();
+        speakSequence(lines, languageKey, {
+          onItemStart: function () {
+            applyVerbFromRow(row);
+          }
+        });
+      }
+
+      const rowBody = document.getElementById("regularVerbListBody");
+
+      function createVerbRow(item) {
+        const row = document.createElement("tr");
+        row.innerHTML = `<td>${item.no}</td><td>${item.infinitive}</td><td>${item.english}</td><td>${item.ichPresent}</td>`;
+        row.style.cursor = "pointer";
+        row.tabIndex = 0;
+        row.setAttribute("role", "button");
+        row.setAttribute("aria-label", "Use this verb in the tense table");
+
+        row.addEventListener("click", function () {
+          applyVerbFromRow(row);
+        });
+
+        row.addEventListener("keydown", function (event) {
+          if (event.key === "Enter" || event.key === " ") {
+            event.preventDefault();
+            applyVerbFromRow(row);
+          }
+        });
+
+        return row;
+      }
+
+      function getRows() {
+        return verbTable.querySelectorAll("tbody tr");
+      }
+
+      function renderVerbRows(items) {
+        if (!rowBody) {
+          return;
+        }
+
+        rowBody.innerHTML = "";
+        items.forEach(function (item) {
+          rowBody.appendChild(createVerbRow(item));
+        });
+      }
+
+      async function loadVerbData() {
+        try {
+          const response = await fetch("data/regular-verbs.json");
+          if (!response.ok) {
+            throw new Error("Failed to load verb data");
+          }
+
+          const items = await response.json();
+          renderVerbRows(items);
+
+          const firstRow = getRows()[0];
+          if (firstRow) {
+            applyVerbFromRow(firstRow);
+          }
+        } catch (_error) {
+          if (status) {
+            status.textContent = "Unable to load verb list data.";
+          }
+        }
+      }
+
+      loadVerbData();
+
+      if (playPresentBtn) {
+        playPresentBtn.addEventListener("click", function () {
+          playTense("present");
+        });
+      }
+
+      if (playPastBtn) {
+        playPastBtn.addEventListener("click", function () {
+          playTense("past");
+        });
+      }
+
+      if (playFutureBtn) {
+        playFutureBtn.addEventListener("click", function () {
+          playTense("future");
+        });
+      }
+
+      if (playAllBtn) {
+        playAllBtn.addEventListener("click", function () {
+          playAllTenses();
+        });
+      }
+
+      if (playAllPresentBtn) {
+        playAllPresentBtn.addEventListener("click", function () {
+          playAllByTense("present");
+        });
+      }
+
+      if (playAllPastBtn) {
+        playAllPastBtn.addEventListener("click", function () {
+          playAllByTense("past");
+        });
+      }
+
+      if (playAllFutureBtn) {
+        playAllFutureBtn.addEventListener("click", function () {
+          playAllByTense("future");
+        });
+      }
+
+      if (stopVoiceBtn) {
+        stopVoiceBtn.addEventListener("click", function () {
+          stopVoicePlayback();
+        });
+      }
+
+      if (pauseResumeBtn) {
+        pauseResumeBtn.addEventListener("click", function () {
+          if (voiceController.isPaused()) {
+            voiceController.resume();
+          } else {
+            voiceController.pause();
+          }
+
+          syncPauseButton();
+        });
+      }
+
+      if (voiceLanguage) {
+        voiceLanguage.addEventListener("change", function () {
+          voiceStatus.textContent = "Voice mode switched to " + (voiceLanguage.value === "de" ? "German" : "English") + ".";
+        });
+      }
+
+      if (speedRange && speedValue) {
+        speedValue.textContent = getSpeechRate().toFixed(2) + "x";
+        speedRange.addEventListener("input", function () {
+          speedValue.textContent = getSpeechRate().toFixed(2) + "x";
+          voiceStatus.textContent = "Speed set to " + getSpeechRate().toFixed(2) + "x.";
+        });
+      }
+
+      if (voicePause) {
+        voicePause.addEventListener("change", function () {
+          const pauseText = (getPauseBaseMs() / 1000).toFixed(1) + "s";
+          voiceStatus.textContent = "Human pause set to " + pauseText + ".";
+        });
+      }
+
+      syncPauseButton();
+    })();
+  </script>
+</body>
+</html>

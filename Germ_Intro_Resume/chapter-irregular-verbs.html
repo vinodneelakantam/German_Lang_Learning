@@ -1,0 +1,814 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Chapter 5 | 100 Unregelmaessige Verben</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="bg-orb orb-a" aria-hidden="true"></div>
+  <div class="bg-orb orb-b" aria-hidden="true"></div>
+  <main class="page-shell">
+    <header class="hero">
+      <p class="kicker">Chapter 5</p>
+      <h1>100 Unregelmaessige Verben</h1>
+      <p class="lead">Strong and irregular German verbs in the same interactive format as the regular verb chapter.</p>
+      <a class="back-link" href="index.html">Back to Landing</a>
+    </header>
+
+    <section class="script-panel">
+      <h2>Formula Box</h2>
+      <div class="result-card">
+        <table class="conj-table" aria-label="German verb formula box">
+          <thead>
+            <tr>
+              <th>Topic</th>
+              <th>Formula</th>
+              <th>Example</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Infinitiv</td>
+              <td>Base dictionary form of verb</td>
+              <td>gehen, sehen, schreiben, nehmen</td>
+            </tr>
+            <tr>
+              <td>Partizip II (regular)</td>
+              <td>ge + verb stem + t</td>
+              <td>machen -> gemacht</td>
+            </tr>
+            <tr>
+              <td>Partizip II (irregular/strong)</td>
+              <td>ge + changed stem + en</td>
+              <td>gehen -> gegangen, schreiben -> geschrieben</td>
+            </tr>
+            <tr>
+              <td>Perfekt with haben</td>
+              <td>Subjekt + haben (konjugiert) + Partizip II</td>
+              <td>Ich habe geschrieben.</td>
+            </tr>
+            <tr>
+              <td>Perfekt with sein</td>
+              <td>Subjekt + sein (konjugiert) + Partizip II</td>
+              <td>Ich bin gegangen.</td>
+            </tr>
+            <tr>
+              <td>Exception: inseparable prefixes</td>
+              <td>No ge- (be-, ver-, er-, ent-, emp-, zer-, miss-, ge-)</td>
+              <td>verstehen -> verstanden</td>
+            </tr>
+            <tr>
+              <td>Exception: -ieren verbs</td>
+              <td>No ge-</td>
+              <td>studieren -> studiert</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="script-panel">
+      <h2>One Verb in 3 Tenses</h2>
+      <p class="status" id="irregularVerbSelectionStatus">Click any verb in Verb List to update this table.</p>
+      <div class="button-row" aria-label="Voice controls for selected irregular verb">
+        <label for="irregularVoiceLanguage">Voice Mode</label>
+        <select id="irregularVoiceLanguage" aria-label="Select voice language">
+          <option value="de" selected>German (DE)</option>
+          <option value="en">English (EN)</option>
+        </select>
+        <label for="irregularSpeedRange">Speed: <span id="irregularSpeedValue">0.95x</span></label>
+        <input id="irregularSpeedRange" type="range" min="0.75" max="1.2" step="0.05" value="0.95" aria-label="Playback speed">
+        <label for="irregularVoicePause">Human Pause</label>
+        <select id="irregularVoicePause" aria-label="Select pause length between tenses">
+          <option value="320">Short</option>
+          <option value="680" selected>Natural</option>
+          <option value="1050">Long</option>
+        </select>
+      </div>
+      <div class="button-row" aria-label="Playback actions for selected irregular verb">
+        <button id="irregularPlayPresent" type="button" class="btn ghost">Play Present</button>
+        <button id="irregularPlayPast" type="button" class="btn ghost">Play Past</button>
+        <button id="irregularPlayFuture" type="button" class="btn ghost">Play Future</button>
+        <button id="irregularPlayAll" type="button" class="btn primary">Play All</button>
+      </div>
+      <div class="button-row" aria-label="Batch playback actions for selected irregular verb">
+        <button id="irregularPlayAllPresent" type="button" class="btn ghost">Play All Present</button>
+        <button id="irregularPlayAllPast" type="button" class="btn ghost">Play All Past</button>
+        <button id="irregularPlayAllFuture" type="button" class="btn ghost">Play All Future</button>
+        <button id="irregularPauseResumeVoice" type="button" class="btn">Pause</button>
+        <button id="irregularStopVoice" type="button" class="btn danger">Stop</button>
+      </div>
+      <p class="status" id="irregularVoiceStatus">Voice ready. Select a verb and choose a tense to play.</p>
+      <div class="result-card">
+        <table class="conj-table" aria-label="One irregular verb across present, past, and future">
+          <thead>
+            <tr>
+              <th>Verb</th>
+              <th>Tense</th>
+              <th>German Sentence</th>
+              <th>English Meaning</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td id="irregularVerbCellPresent">gehen</td>
+              <td>Praesens (Present)</td>
+              <td id="irregularSentencePresentDe">Heute gehe ich bewusst Schritt fuer Schritt vor.</td>
+              <td id="irregularSentencePresentEn">Today I go step by step in a deliberate way.</td>
+            </tr>
+            <tr>
+              <td id="irregularVerbCellPast">gehen</td>
+              <td>Praeteritum (Past)</td>
+              <td id="irregularSentencePastDe">Gestern ging ich strukturiert durch die wichtigsten Aufgaben.</td>
+              <td id="irregularSentencePastEn">Yesterday I went through the most important tasks in a structured way.</td>
+            </tr>
+            <tr>
+              <td id="irregularVerbCellFuture">gehen</td>
+              <td>Futur I (Future)</td>
+              <td id="irregularSentenceFutureDe">Morgen werde ich denselben Weg weiter gehen.</td>
+              <td id="irregularSentenceFutureEn">Tomorrow I will continue on the same path.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="script-panel">
+      <h2>Verb List</h2>
+      <p class="status">English column uses infinitive meaning (for example: "gehen" = "to go").</p>
+      <div class="result-card result-card-scroll">
+        <table id="irregularVerbListTable" class="conj-table" aria-label="100 irregular German verbs">
+          <thead>
+            <tr>
+              <th>No.</th>
+              <th>Verb (Infinitiv)</th>
+              <th>English</th>
+              <th>ich-Form (Praesens)</th>
+              <th>ich-Form (Praeteritum)</th>
+              <th>Partizip II</th>
+              <th>English Past</th>
+            </tr>
+          </thead>
+          <tbody id="irregularVerbListBody"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <script src="voice-playback.js"></script>
+  <script>
+    (function () {
+      const verbTable = document.getElementById("irregularVerbListTable");
+      const status = document.getElementById("irregularVerbSelectionStatus");
+      const verbCellPresent = document.getElementById("irregularVerbCellPresent");
+      const verbCellPast = document.getElementById("irregularVerbCellPast");
+      const verbCellFuture = document.getElementById("irregularVerbCellFuture");
+      const sentencePresentDe = document.getElementById("irregularSentencePresentDe");
+      const sentencePastDe = document.getElementById("irregularSentencePastDe");
+      const sentenceFutureDe = document.getElementById("irregularSentenceFutureDe");
+      const sentencePresentEn = document.getElementById("irregularSentencePresentEn");
+      const sentencePastEn = document.getElementById("irregularSentencePastEn");
+      const sentenceFutureEn = document.getElementById("irregularSentenceFutureEn");
+      const voiceLanguage = document.getElementById("irregularVoiceLanguage");
+      const speedRange = document.getElementById("irregularSpeedRange");
+      const speedValue = document.getElementById("irregularSpeedValue");
+      const voicePause = document.getElementById("irregularVoicePause");
+      const playPresentBtn = document.getElementById("irregularPlayPresent");
+      const playPastBtn = document.getElementById("irregularPlayPast");
+      const playFutureBtn = document.getElementById("irregularPlayFuture");
+      const playAllBtn = document.getElementById("irregularPlayAll");
+      const playAllPresentBtn = document.getElementById("irregularPlayAllPresent");
+      const playAllPastBtn = document.getElementById("irregularPlayAllPast");
+      const playAllFutureBtn = document.getElementById("irregularPlayAllFuture");
+      const pauseResumeBtn = document.getElementById("irregularPauseResumeVoice");
+      const stopVoiceBtn = document.getElementById("irregularStopVoice");
+      const voiceStatus = document.getElementById("irregularVoiceStatus");
+      const voiceController = window.createVoicePlaybackController({
+        statusEl: voiceStatus,
+        speedRangeEl: speedRange,
+        speedValueEl: speedValue,
+        pauseSelectEl: voicePause
+      });
+
+      if (!verbTable) {
+        return;
+      }
+
+      function getSentenceByTense(tenseKey, languageKey) {
+        if (tenseKey === "present") {
+          return languageKey === "de" ? sentencePresentDe.textContent.trim() : sentencePresentEn.textContent.trim();
+        }
+        if (tenseKey === "past") {
+          return languageKey === "de" ? sentencePastDe.textContent.trim() : sentencePastEn.textContent.trim();
+        }
+        return languageKey === "de" ? sentenceFutureDe.textContent.trim() : sentenceFutureEn.textContent.trim();
+      }
+
+      function getSpeechRate() {
+        return voiceController.getSpeechRate();
+      }
+
+      function getPauseBaseMs() {
+        return voiceController.getPauseBaseMs();
+      }
+
+      function speakSequence(lines, languageKey, options) {
+        voiceController.speakSequence(lines, languageKey, options);
+      }
+
+      function stopVoicePlayback(silent) {
+        voiceController.stop(silent);
+        syncPauseButton();
+      }
+
+      function syncPauseButton() {
+        if (pauseResumeBtn) {
+          pauseResumeBtn.textContent = voiceController.isPaused() ? "Resume" : "Pause";
+        }
+      }
+
+      function removeIch(value) {
+        return value.replace(/^ich\s+/i, "").trim();
+      }
+
+      const profileSentenceOverrides = {
+        sein: {
+          presentDe: "Heute bin ich in der Plattformintegration auf Stabilitaet und Klarheit fokussiert.",
+          pastDe: "Gestern war ich in einem kritischen Release-Meeting ruhig und praezise.",
+          futureDe: "Morgen werde ich in der Integration wieder voll konzentriert sein.",
+          presentEn: "Today I am focused on stability and clarity in platform integration.",
+          pastEn: "Yesterday I was calm and precise in a critical release meeting.",
+          futureEn: "Tomorrow I will be fully focused in integration again."
+        },
+        haben: {
+          presentDe: "Heute habe ich die wichtigsten Build- und Release-Risiken klar im Blick.",
+          pastDe: "Gestern hatte ich alle relevanten Logs und Fakten fuer die Analyse bereit.",
+          futureDe: "Morgen werde ich alle Voraussetzungen fuer den naechsten Build haben.",
+          presentEn: "Today I have a clear view of the key build and release risks.",
+          pastEn: "Yesterday I had all relevant logs and facts ready for the analysis.",
+          futureEn: "Tomorrow I will have everything ready for the next build."
+        },
+        werden: {
+          presentDe: "Mit jeder Iteration werde ich in komplexen Integrationsprogrammen noch sicherer.",
+          pastDe: "Im letzten Projekt wurde ich in Root-Cause-Analysen deutlich schneller.",
+          futureDe: "Im naechsten Projekt werde ich die Delivery-Kette weiter verbessern.",
+          presentEn: "With every iteration, I become more confident in complex integration programs.",
+          pastEn: "In the last project, I became much faster in root-cause analysis.",
+          futureEn: "In the next project, I will further improve the delivery flow."
+        },
+        gehen: {
+          presentDe: "Heute gehe ich Integrationsrisiken Schritt fuer Schritt mit dem Team durch.",
+          pastDe: "Gestern ging ich die offenen Build-Themen strukturiert mit dem Team durch.",
+          futureDe: "Morgen werde ich den naechsten Integrationsschritt konsequent gehen.",
+          presentEn: "Today I go through integration risks step by step with the team.",
+          pastEn: "Yesterday I went through the open build topics with the team in a structured way.",
+          futureEn: "Tomorrow I will take the next integration step consistently."
+        },
+        kommen: {
+          presentDe: "Heute komme ich bei komplexen Build-Themen schnell zum Kern.",
+          pastDe: "Gestern kam ich in der Analyse schnell zur eigentlichen Ursache.",
+          futureDe: "Morgen werde ich mit dem Team schnell zu einer tragfaehigen Loesung kommen.",
+          presentEn: "Today I get to the core of complex build topics quickly.",
+          pastEn: "Yesterday I got to the real root cause quickly during the analysis.",
+          futureEn: "Tomorrow I will quickly reach a workable solution with the team."
+        },
+        sehen: {
+          presentDe: "Heute sehe ich Abhaengigkeiten und Risiken frueh im System.",
+          pastDe: "Gestern sah ich den Fehler direkt in den Jenkins-Logs.",
+          futureDe: "Morgen werde ich die wichtigsten Risiken noch frueher sehen.",
+          presentEn: "Today I see dependencies and risks early in the system.",
+          pastEn: "Yesterday I saw the issue directly in the Jenkins logs.",
+          futureEn: "Tomorrow I will see the most important risks even earlier."
+        },
+        geben: {
+          presentDe: "Heute gebe ich Entwicklung und Test klare Rueckmeldungen zum Integrationsstand.",
+          pastDe: "Gestern gab ich dem Team eine klare Einschaetzung zur Release-Reife.",
+          futureDe: "Morgen werde ich eine saubere Priorisierung fuer die naechsten Themen geben.",
+          presentEn: "Today I give development and test teams clear feedback on the integration status.",
+          pastEn: "Yesterday I gave the team a clear assessment of release readiness.",
+          futureEn: "Tomorrow I will provide clear prioritization for the next topics."
+        },
+        nehmen: {
+          presentDe: "Heute nehme ich die kritischsten Themen zuerst in Angriff.",
+          pastDe: "Gestern nahm ich den wichtigsten Blocker sofort in Arbeit.",
+          futureDe: "Morgen werde ich die naechsten Integrationsaufgaben gezielt in Angriff nehmen.",
+          presentEn: "Today I tackle the most critical topics first.",
+          pastEn: "Yesterday I took on the most important blocker immediately.",
+          futureEn: "Tomorrow I will tackle the next integration tasks in a focused way."
+        },
+        sprechen: {
+          presentDe: "Heute spreche ich mit Entwicklung, Test und Management klar ueber Prioritaeten.",
+          pastDe: "Gestern sprach ich mit mehreren Teams ueber einen kritischen Build-Fehler.",
+          futureDe: "Morgen werde ich mit dem Team offen ueber Risiken und Optionen sprechen.",
+          presentEn: "Today I speak clearly with development, test, and management about priorities.",
+          pastEn: "Yesterday I spoke with several teams about a critical build issue.",
+          futureEn: "Tomorrow I will speak openly with the team about risks and options."
+        },
+        lesen: {
+          presentDe: "Heute lese ich Logs, Reports und Fehlermuster sehr gezielt.",
+          pastDe: "Gestern las ich die wichtigsten Trace-Ausgaben bis zur Ursache.",
+          futureDe: "Morgen werde ich die neuen Reports sehr genau lesen.",
+          presentEn: "Today I read logs, reports, and error patterns very selectively.",
+          pastEn: "Yesterday I read the most important trace outputs all the way to the root cause.",
+          futureEn: "Tomorrow I will read the new reports very carefully."
+        },
+        schreiben: {
+          presentDe: "Heute schreibe ich klare Release-Notizen und technische Zusammenfassungen.",
+          pastDe: "Gestern schrieb ich eine praezise Root-Cause-Zusammenfassung fuer das Team.",
+          futureDe: "Morgen werde ich die technischen Entscheidungen sauber dokumentiert schreiben.",
+          presentEn: "Today I write clear release notes and technical summaries.",
+          pastEn: "Yesterday I wrote a precise root-cause summary for the team.",
+          futureEn: "Tomorrow I will write up the technical decisions in a well-documented way."
+        },
+        fahren: {
+          presentDe: "Heute fahre ich bei Eskalationen einen ruhigen und strukturierten Kurs.",
+          pastDe: "Gestern fuhr ich das Team sicher durch eine kritische Integrationsphase.",
+          futureDe: "Morgen werde ich mit dem Projekt wieder einen stabilen Kurs fahren.",
+          presentEn: "Today I keep a calm and structured course during escalations.",
+          pastEn: "Yesterday I led the team safely through a critical integration phase.",
+          futureEn: "Tomorrow I will keep the project on a stable course again."
+        },
+        helfen: {
+          presentDe: "Heute helfe ich Teams, Build- und Integrationsprobleme schneller zu loesen.",
+          pastDe: "Gestern half ich einem Team, einen blockierenden Fehler sauber einzugrenzen.",
+          futureDe: "Morgen werde ich dem Team wieder bei der Stabilisierung helfen.",
+          presentEn: "Today I help teams solve build and integration issues faster.",
+          pastEn: "Yesterday I helped a team narrow down a blocking issue cleanly.",
+          futureEn: "Tomorrow I will help the team stabilize things again."
+        },
+        treffen: {
+          presentDe: "Heute treffe ich technische Entscheidungen auf Basis von Daten und Risiken.",
+          pastDe: "Gestern traf ich mit dem Team eine klare Entscheidung fuer den naechsten Fix.",
+          futureDe: "Morgen werde ich die naechsten technischen Entscheidungen gut vorbereitet treffen.",
+          presentEn: "Today I make technical decisions based on data and risk.",
+          pastEn: "Yesterday I made a clear decision with the team on the next fix.",
+          futureEn: "Tomorrow I will make the next technical decisions well prepared."
+        },
+        finden: {
+          presentDe: "Heute finde ich die Ursache von Build-Fehlern systematisch.",
+          pastDe: "Gestern fand ich den Fehler nach einer strukturierten Analyse schnell.",
+          futureDe: "Morgen werde ich auch bei komplexen Themen eine klare Ursache finden.",
+          presentEn: "Today I find the cause of build failures systematically.",
+          pastEn: "Yesterday I found the issue quickly after a structured analysis.",
+          futureEn: "Tomorrow I will also find a clear root cause for complex topics."
+        },
+        bleiben: {
+          presentDe: "Heute bleibe ich auch bei Druck strukturiert und loesungsorientiert.",
+          pastDe: "Gestern blieb ich in einer kritischen Situation ruhig und klar.",
+          futureDe: "Morgen werde ich auch unter Termin Druck stabil bleiben.",
+          presentEn: "Today I remain structured and solution-oriented even under pressure.",
+          pastEn: "Yesterday I stayed calm and clear in a critical situation.",
+          futureEn: "Tomorrow I will remain stable even under deadline pressure."
+        },
+        beginnen: {
+          presentDe: "Heute beginne ich neue Integrationsaufgaben mit klaren Kriterien und Prioritaeten.",
+          pastDe: "Gestern begann ich die Analyse mit den kritischsten Schnittstellen.",
+          futureDe: "Morgen werde ich den naechsten Meilenstein mit klaren Zielen beginnen.",
+          presentEn: "Today I begin new integration tasks with clear criteria and priorities.",
+          pastEn: "Yesterday I began the analysis with the most critical interfaces.",
+          futureEn: "Tomorrow I will begin the next milestone with clear goals."
+        },
+        gewinnen: {
+          presentDe: "Heute gewinne ich Vertrauen durch stabile Lieferung und klare Kommunikation.",
+          pastDe: "Gestern gewann das Team durch einen stabilen Build wieder Sicherheit.",
+          futureDe: "Morgen werde ich durch verlaessliche Ergebnisse weiter Vertrauen gewinnen.",
+          presentEn: "Today I gain trust through stable delivery and clear communication.",
+          pastEn: "Yesterday the team regained confidence through a stable build.",
+          futureEn: "Tomorrow I will continue to gain trust through reliable results."
+        },
+        verlieren: {
+          presentDe: "Heute verliere ich auch in kritischen Phasen den Gesamtueberblick nicht.",
+          pastDe: "Gestern verlor ich trotz vieler paralleler Themen die Prioritaeten nicht aus dem Blick.",
+          futureDe: "Morgen werde ich auch bei hoher Last den Fokus nicht verlieren.",
+          presentEn: "Today I do not lose the overall view even in critical phases.",
+          pastEn: "Yesterday I did not lose sight of priorities despite many parallel topics.",
+          futureEn: "Tomorrow I will not lose focus even under high load."
+        },
+        rufen: {
+          presentDe: "Heute rufe ich die richtigen Teams frueh zusammen, wenn Blocker eskalieren.",
+          pastDe: "Gestern rief ich bei einem kritischen Thema sofort die relevanten Experten zusammen.",
+          futureDe: "Morgen werde ich bei Bedarf die richtigen Partner schnell rufen.",
+          presentEn: "Today I bring the right teams together early when blockers escalate.",
+          pastEn: "Yesterday I immediately brought the relevant experts together for a critical topic.",
+          futureEn: "Tomorrow I will quickly call in the right partners when needed."
+        },
+        halten: {
+          presentDe: "Heute halte ich Zusagen, Termine und Qualitaetskriterien verlaesslich ein.",
+          pastDe: "Gestern hielt ich das Team trotz Druck auf einem klaren Kurs.",
+          futureDe: "Morgen werde ich die wichtigsten Termine und Qualitaetsziele sicher halten.",
+          presentEn: "Today I reliably keep commitments, schedules, and quality criteria.",
+          pastEn: "Yesterday I kept the team on a clear course despite the pressure.",
+          futureEn: "Tomorrow I will keep the key deadlines and quality goals on track."
+        },
+        bringen: {
+          presentDe: "Heute bringe ich Build, Integration und Release auf einen klaren gemeinsamen Stand.",
+          pastDe: "Gestern brachte ich mehrere Teams wieder auf eine gemeinsame Prioritaet.",
+          futureDe: "Morgen werde ich die offenen Themen zu einer klaren Entscheidung bringen.",
+          presentEn: "Today I bring build, integration, and release to a clear shared status.",
+          pastEn: "Yesterday I brought several teams back to a shared priority.",
+          futureEn: "Tomorrow I will bring the open topics to a clear decision."
+        },
+        denken: {
+          presentDe: "Heute denke ich in Abhaengigkeiten, Risiken und naechsten Schritten.",
+          pastDe: "Gestern dachte ich die Ursachenanalyse bis zum Ende sauber durch.",
+          futureDe: "Morgen werde ich die naechsten Schritte wieder End to End denken.",
+          presentEn: "Today I think in terms of dependencies, risks, and next steps.",
+          pastEn: "Yesterday I thought the root-cause analysis through cleanly to the end.",
+          futureEn: "Tomorrow I will think through the next steps end to end again."
+        },
+        kennen: {
+          presentDe: "Heute kenne ich die relevanten Schnittstellen, Werkzeuge und Risiken im Detail.",
+          pastDe: "Gestern kannte ich fuer das Problem schnell die richtige Debug Richtung.",
+          futureDe: "Morgen werde ich die neue Plattform noch besser kennen.",
+          presentEn: "Today I know the relevant interfaces, tools, and risks in detail.",
+          pastEn: "Yesterday I quickly knew the right debug direction for the problem.",
+          futureEn: "Tomorrow I will know the new platform even better."
+        },
+        wissen: {
+          presentDe: "Heute weiss ich, welche Themen fuer den naechsten Release wirklich kritisch sind.",
+          pastDe: "Gestern wusste ich schnell, welche Abhaengigkeit den Build blockierte.",
+          futureDe: "Morgen werde ich noch genauer wissen, wo wir zuerst investieren muessen.",
+          presentEn: "Today I know which topics are truly critical for the next release.",
+          pastEn: "Yesterday I quickly knew which dependency was blocking the build.",
+          futureEn: "Tomorrow I will know even more clearly where we need to invest first."
+        },
+        verstehen: {
+          presentDe: "Heute verstehe ich sowohl technische Details als auch den Gesamtzusammenhang.",
+          pastDe: "Gestern verstand ich schnell, warum die Aenderung Nebenwirkungen im System hatte.",
+          futureDe: "Morgen werde ich die neue Anforderung noch tiefer verstehen.",
+          presentEn: "Today I understand both the technical details and the overall context.",
+          pastEn: "Yesterday I quickly understood why the change had side effects in the system.",
+          futureEn: "Tomorrow I will understand the new requirement even more deeply."
+        }
+      };
+
+      function sentenceForPresent(ichPresent, infinitive) {
+        const override = profileSentenceOverrides[infinitive];
+        if (override) {
+          return override.presentDe;
+        }
+
+        const core = removeIch(ichPresent);
+        return "Heute " + core + " ich im ADAS- und Integrationsumfeld mit klarem Fokus auf Stabilitaet.";
+      }
+
+      function sentenceForPast(ichPast, infinitive) {
+        const override = profileSentenceOverrides[infinitive];
+        if (override) {
+          return override.pastDe;
+        }
+
+        const core = removeIch(ichPast);
+        return "Gestern " + core + " ich in einem Build- oder Integrationsthema strukturiert und ruhig.";
+      }
+
+      function sentenceForFuture(infinitive) {
+        const override = profileSentenceOverrides[infinitive];
+        if (override) {
+          return override.futureDe;
+        }
+
+        return "Morgen werde ich im naechsten Meilenstein mit dem Team weiter " + infinitive + ".";
+      }
+
+      function sentenceForPresentEn(englishBase, infinitive) {
+        const override = profileSentenceOverrides[infinitive];
+        if (override && override.presentEn) {
+          return override.presentEn;
+        }
+
+        return "Today I " + englishBase + " in ADAS and integration work with a clear focus on stability.";
+      }
+
+      function sentenceForPastEn(englishPast, infinitive) {
+        const override = profileSentenceOverrides[infinitive];
+        if (override && override.pastEn) {
+          return override.pastEn;
+        }
+
+        return "Yesterday I " + englishPast + " in a build or integration topic in a structured and calm way.";
+      }
+
+      function sentenceForFutureEn(englishBase, infinitive) {
+        const override = profileSentenceOverrides[infinitive];
+        if (override && override.futureEn) {
+          return override.futureEn;
+        }
+
+        return "Tomorrow I will " + englishBase + " with the team in the next milestone.";
+      }
+
+      function extractBaseEnglish(englishValue) {
+        return englishValue.replace(/^to\s+/i, "").trim();
+      }
+
+      let activeRow = null;
+
+      function getSentencesFromRow(row) {
+        const cells = row.querySelectorAll("td");
+        if (cells.length < 7) {
+          return null;
+        }
+
+        const infinitive = cells[1].textContent.trim();
+        const englishInfinitive = cells[2].textContent.trim();
+        const ichPresent = cells[3].textContent.trim();
+        const ichPast = cells[4].textContent.trim();
+        const englishPast = cells[6].textContent.trim();
+        const englishBase = extractBaseEnglish(englishInfinitive);
+
+        return {
+          infinitive: infinitive,
+          englishInfinitive: englishInfinitive,
+          presentDe: sentenceForPresent(ichPresent, infinitive),
+          pastDe: sentenceForPast(ichPast, infinitive),
+          futureDe: sentenceForFuture(infinitive),
+          presentEn: sentenceForPresentEn(englishBase, infinitive),
+          pastEn: sentenceForPastEn(englishPast, infinitive),
+          futureEn: sentenceForFutureEn(englishBase, infinitive)
+        };
+      }
+
+      function applyVerbFromRow(row) {
+        const sentences = getSentencesFromRow(row);
+        if (!sentences) {
+          return;
+        }
+
+        verbCellPresent.textContent = sentences.infinitive;
+        verbCellPast.textContent = sentences.infinitive;
+        verbCellFuture.textContent = sentences.infinitive;
+
+        sentencePresentDe.textContent = sentences.presentDe;
+        sentencePastDe.textContent = sentences.pastDe;
+        sentenceFutureDe.textContent = sentences.futureDe;
+
+        sentencePresentEn.textContent = sentences.presentEn;
+        sentencePastEn.textContent = sentences.pastEn;
+        sentenceFutureEn.textContent = sentences.futureEn;
+
+        if (activeRow) {
+          activeRow.style.background = "";
+        }
+        activeRow = row;
+        activeRow.style.background = "#fff5db";
+
+        status.textContent = "Selected verb: " + sentences.infinitive + " (" + sentences.englishInfinitive + ")";
+      }
+
+      function playAllByTense(tenseKey) {
+        const languageKey = voiceLanguage ? voiceLanguage.value : "de";
+        const valueKey = tenseKey + (languageKey === "de" ? "De" : "En");
+        const entries = Array.from(verbTable.querySelectorAll("tbody tr")).map(function (row) {
+          const sentences = getSentencesFromRow(row);
+          if (!sentences || !sentences[valueKey] || !sentences[valueKey].trim()) {
+            return null;
+          }
+          return {
+            row: row,
+            line: sentences[valueKey]
+          };
+        }).filter(function (entry) {
+          return Boolean(entry);
+        });
+
+        const lines = entries.map(function (entry) {
+          return entry.line;
+        });
+
+        if (!lines.length) {
+          voiceStatus.textContent = "No lines found for this tense category.";
+          return;
+        }
+
+        const tenseName = tenseKey.charAt(0).toUpperCase() + tenseKey.slice(1);
+        voiceStatus.textContent = "Playing all " + tenseName + " lines in " + (languageKey === "de" ? "German" : "English") + ".";
+        speakSequence(lines, languageKey, {
+          onItemStart: function (lineIndex) {
+            const entry = entries[lineIndex];
+            if (entry && entry.row) {
+              applyVerbFromRow(entry.row);
+            }
+          }
+        });
+      }
+
+      function getActiveVerbRow() {
+        return activeRow || getRows()[0] || null;
+      }
+
+      function playTense(tenseKey) {
+        const row = getActiveVerbRow();
+        if (!row) {
+          voiceStatus.textContent = "No verb selected.";
+          return;
+        }
+
+        const sentences = getSentencesFromRow(row);
+        if (!sentences) {
+          voiceStatus.textContent = "Unable to build the selected verb lines.";
+          return;
+        }
+
+        const languageKey = voiceLanguage ? voiceLanguage.value : "de";
+        const valueKey = tenseKey + (languageKey === "de" ? "De" : "En");
+        const line = sentences[valueKey];
+
+        if (!line) {
+          voiceStatus.textContent = "No line found for this tense.";
+          return;
+        }
+
+        voiceStatus.textContent = "Playing " + tenseKey + " for " + sentences.infinitive + ".";
+        syncPauseButton();
+        speakSequence([line], languageKey, {
+          onItemStart: function () {
+            applyVerbFromRow(row);
+          }
+        });
+      }
+
+      function playAllTenses() {
+        const row = getActiveVerbRow();
+        if (!row) {
+          voiceStatus.textContent = "No verb selected.";
+          return;
+        }
+
+        const sentences = getSentencesFromRow(row);
+        if (!sentences) {
+          voiceStatus.textContent = "Unable to build the selected verb lines.";
+          return;
+        }
+
+        const languageKey = voiceLanguage ? voiceLanguage.value : "de";
+        const lines = [
+          languageKey === "de" ? sentences.presentDe : sentences.presentEn,
+          languageKey === "de" ? sentences.pastDe : sentences.pastEn,
+          languageKey === "de" ? sentences.futureDe : sentences.futureEn
+        ].filter(function (line) {
+          return Boolean(line && line.trim());
+        });
+
+        voiceStatus.textContent = "Playing all tenses for " + sentences.infinitive + ".";
+        syncPauseButton();
+        speakSequence(lines, languageKey, {
+          onItemStart: function () {
+            applyVerbFromRow(row);
+          }
+        });
+      }
+
+      const rowBody = document.getElementById("irregularVerbListBody");
+
+      function createVerbRow(item) {
+        const row = document.createElement("tr");
+        row.innerHTML = `<td>${item.no}</td><td>${item.infinitive}</td><td>${item.english}</td><td>${item.ichPresent}</td><td>${item.ichPast}</td><td>${item.partizipII}</td><td>${item.englishPast}</td>`;
+        row.style.cursor = "pointer";
+        row.tabIndex = 0;
+        row.setAttribute("role", "button");
+        row.setAttribute("aria-label", "Use this verb in the tense table");
+
+        row.addEventListener("click", function () {
+          applyVerbFromRow(row);
+        });
+
+        row.addEventListener("keydown", function (event) {
+          if (event.key === "Enter" || event.key === " ") {
+            event.preventDefault();
+            applyVerbFromRow(row);
+          }
+        });
+
+        return row;
+      }
+
+      function getRows() {
+        return verbTable.querySelectorAll("tbody tr");
+      }
+
+      function renderVerbRows(items) {
+        if (!rowBody) {
+          return;
+        }
+
+        rowBody.innerHTML = "";
+        items.forEach(function (item) {
+          rowBody.appendChild(createVerbRow(item));
+        });
+      }
+
+      async function loadVerbData() {
+        try {
+          const response = await fetch("data/irregular-verbs.json");
+          if (!response.ok) {
+            throw new Error("Failed to load verb data");
+          }
+
+          const items = await response.json();
+          renderVerbRows(items);
+
+          const firstRow = getRows()[0];
+          if (firstRow) {
+            applyVerbFromRow(firstRow);
+          }
+        } catch (_error) {
+          if (status) {
+            status.textContent = "Unable to load verb list data.";
+          }
+        }
+      }
+
+      loadVerbData();
+
+      if (playPresentBtn) {
+        playPresentBtn.addEventListener("click", function () {
+          playTense("present");
+        });
+      }
+
+      if (playPastBtn) {
+        playPastBtn.addEventListener("click", function () {
+          playTense("past");
+        });
+      }
+
+      if (playFutureBtn) {
+        playFutureBtn.addEventListener("click", function () {
+          playTense("future");
+        });
+      }
+
+      if (playAllBtn) {
+        playAllBtn.addEventListener("click", function () {
+          playAllTenses();
+        });
+      }
+
+      if (playAllPresentBtn) {
+        playAllPresentBtn.addEventListener("click", function () {
+          playAllByTense("present");
+        });
+      }
+
+      if (playAllPastBtn) {
+        playAllPastBtn.addEventListener("click", function () {
+          playAllByTense("past");
+        });
+      }
+
+      if (playAllFutureBtn) {
+        playAllFutureBtn.addEventListener("click", function () {
+          playAllByTense("future");
+        });
+      }
+
+      if (stopVoiceBtn) {
+        stopVoiceBtn.addEventListener("click", function () {
+          stopVoicePlayback();
+        });
+      }
+
+      if (pauseResumeBtn) {
+        pauseResumeBtn.addEventListener("click", function () {
+          if (voiceController.isPaused()) {
+            voiceController.resume();
+          } else {
+            voiceController.pause();
+          }
+
+          syncPauseButton();
+        });
+      }
+
+      if (voiceLanguage) {
+        voiceLanguage.addEventListener("change", function () {
+          voiceStatus.textContent = "Voice mode switched to " + (voiceLanguage.value === "de" ? "German" : "English") + ".";
+        });
+      }
+
+      if (speedRange && speedValue) {
+        speedValue.textContent = getSpeechRate().toFixed(2) + "x";
+        speedRange.addEventListener("input", function () {
+          speedValue.textContent = getSpeechRate().toFixed(2) + "x";
+          voiceStatus.textContent = "Speed set to " + getSpeechRate().toFixed(2) + "x.";
+        });
+      }
+
+      if (voicePause) {
+        voicePause.addEventListener("change", function () {
+          const pauseText = (getPauseBaseMs() / 1000).toFixed(1) + "s";
+          voiceStatus.textContent = "Human pause set to " + pauseText + ".";
+        });
+      }
+
+      syncPauseButton();
+    })();
+  </script>
+</body>
+</html>

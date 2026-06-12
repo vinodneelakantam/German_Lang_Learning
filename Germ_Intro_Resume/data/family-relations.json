@@ -1,0 +1,202 @@
+[
+  {
+    "no": 1,
+    "relationDe": "Vater",
+    "relationEn": "father",
+    "category": "nuclear family",
+    "questionDe": "Wer ist Ihr Vater?",
+    "answerDe": "Mein Vater ist ein ruhiger und hilfsbereiter Mensch.",
+    "questionEn": "Who is your father?",
+    "answerEn": "My father is a calm and supportive person."
+  },
+  {
+    "no": 2,
+    "relationDe": "Mutter",
+    "relationEn": "mother",
+    "category": "nuclear family",
+    "questionDe": "Was macht Ihre Mutter beruflich?",
+    "answerDe": "Meine Mutter arbeitet sehr organisiert und unterstuetzt unsere Familie stark.",
+    "questionEn": "What does your mother do professionally?",
+    "answerEn": "My mother works in a very organized way and strongly supports our family."
+  },
+  {
+    "no": 3,
+    "relationDe": "Bruder",
+    "relationEn": "brother",
+    "category": "siblings",
+    "questionDe": "Haben Sie einen Bruder?",
+    "answerDe": "Ja, ich habe einen Bruder, und wir sprechen oft ueber Technik.",
+    "questionEn": "Do you have a brother?",
+    "answerEn": "Yes, I have a brother, and we often talk about technology."
+  },
+  {
+    "no": 4,
+    "relationDe": "Schwester",
+    "relationEn": "sister",
+    "category": "siblings",
+    "questionDe": "Wie ist Ihre Beziehung zu Ihrer Schwester?",
+    "answerDe": "Meine Schwester und ich haben eine enge und freundliche Beziehung.",
+    "questionEn": "How is your relationship with your sister?",
+    "answerEn": "My sister and I have a close and friendly relationship."
+  },
+  {
+    "no": 5,
+    "relationDe": "Sohn",
+    "relationEn": "son",
+    "category": "children",
+    "questionDe": "Haben Sie einen Sohn?",
+    "answerDe": "Ja, ich habe einen Sohn, und wir verbringen am Wochenende viel Zeit zusammen.",
+    "questionEn": "Do you have a son?",
+    "answerEn": "Yes, I have a son, and we spend a lot of time together on weekends."
+  },
+  {
+    "no": 6,
+    "relationDe": "Tochter",
+    "relationEn": "daughter",
+    "category": "children",
+    "questionDe": "Was machen Sie gern mit Ihrer Tochter?",
+    "answerDe": "Ich lese gern mit meiner Tochter und wir lernen gemeinsam neue Dinge.",
+    "questionEn": "What do you like to do with your daughter?",
+    "answerEn": "I like reading with my daughter, and we learn new things together."
+  },
+  {
+    "no": 7,
+    "relationDe": "Ehemann",
+    "relationEn": "husband",
+    "category": "spouse",
+    "questionDe": "Ist Ihr Ehemann auch berufstaetig?",
+    "answerDe": "Ja, mein Ehemann arbeitet ebenfalls und wir organisieren unseren Alltag gemeinsam.",
+    "questionEn": "Is your husband also employed?",
+    "answerEn": "Yes, my husband also works, and we organize our daily routine together."
+  },
+  {
+    "no": 8,
+    "relationDe": "Ehefrau",
+    "relationEn": "wife",
+    "category": "spouse",
+    "questionDe": "Wie beschreiben Sie Ihre Ehefrau?",
+    "answerDe": "Meine Ehefrau ist sehr geduldig und motiviert mich in schwierigen Phasen.",
+    "questionEn": "How would you describe your wife?",
+    "answerEn": "My wife is very patient and motivates me in difficult phases."
+  },
+  {
+    "no": 9,
+    "relationDe": "Grossvater",
+    "relationEn": "grandfather",
+    "category": "grandparents",
+    "questionDe": "Welche Erinnerung haben Sie an Ihren Grossvater?",
+    "answerDe": "Mein Grossvater hat mir frueh Disziplin und Respekt beigebracht.",
+    "questionEn": "What memory do you have of your grandfather?",
+    "answerEn": "My grandfather taught me discipline and respect early on."
+  },
+  {
+    "no": 10,
+    "relationDe": "Grossmutter",
+    "relationEn": "grandmother",
+    "category": "grandparents",
+    "questionDe": "Welche Rolle spielte Ihre Grossmutter in Ihrer Kindheit?",
+    "answerDe": "Meine Grossmutter war eine wichtige Bezugsperson und hat mich sehr unterstuetzt.",
+    "questionEn": "What role did your grandmother play in your childhood?",
+    "answerEn": "My grandmother was an important role model and supported me greatly."
+  },
+  {
+    "no": 11,
+    "relationDe": "Onkel",
+    "relationEn": "uncle",
+    "category": "extended family",
+    "questionDe": "Haben Sie Kontakt zu Ihrem Onkel?",
+    "answerDe": "Ja, mein Onkel gibt mir oft praktische Ratschlaege.",
+    "questionEn": "Are you in contact with your uncle?",
+    "answerEn": "Yes, my uncle often gives me practical advice."
+  },
+  {
+    "no": 12,
+    "relationDe": "Tante",
+    "relationEn": "aunt",
+    "category": "extended family",
+    "questionDe": "Wie oft sehen Sie Ihre Tante?",
+    "answerDe": "Ich sehe meine Tante regelmaessig bei Familienfeiern.",
+    "questionEn": "How often do you see your aunt?",
+    "answerEn": "I see my aunt regularly at family gatherings."
+  },
+  {
+    "no": 13,
+    "relationDe": "Cousin",
+    "relationEn": "male cousin",
+    "category": "extended family",
+    "questionDe": "Verstehen Sie sich gut mit Ihrem Cousin?",
+    "answerDe": "Ja, mein Cousin und ich tauschen uns oft ueber Karriereziele aus.",
+    "questionEn": "Do you get along well with your cousin?",
+    "answerEn": "Yes, my cousin and I often exchange ideas about career goals."
+  },
+  {
+    "no": 14,
+    "relationDe": "Cousine",
+    "relationEn": "female cousin",
+    "category": "extended family",
+    "questionDe": "Was schaetzen Sie an Ihrer Cousine?",
+    "answerDe": "Ich schaetze an meiner Cousine ihre offene und positive Art.",
+    "questionEn": "What do you appreciate about your cousin?",
+    "answerEn": "I appreciate my cousin's open and positive personality."
+  },
+  {
+    "no": 15,
+    "relationDe": "Schwiegervater",
+    "relationEn": "father-in-law",
+    "category": "in-laws",
+    "questionDe": "Wie ist Ihr Verhaeltnis zu Ihrem Schwiegervater?",
+    "answerDe": "Mein Schwiegervater ist sehr erfahren, und ich lerne viel von ihm.",
+    "questionEn": "How is your relationship with your father-in-law?",
+    "answerEn": "My father-in-law is very experienced, and I learn a lot from him."
+  },
+  {
+    "no": 16,
+    "relationDe": "Schwiegermutter",
+    "relationEn": "mother-in-law",
+    "category": "in-laws",
+    "questionDe": "Unterstuetzt Ihre Schwiegermutter Ihre Familie?",
+    "answerDe": "Ja, meine Schwiegermutter hilft uns oft im Alltag.",
+    "questionEn": "Does your mother-in-law support your family?",
+    "answerEn": "Yes, my mother-in-law often helps us in daily life."
+  },
+  {
+    "no": 17,
+    "relationDe": "Schwager",
+    "relationEn": "brother-in-law",
+    "category": "in-laws",
+    "questionDe": "Arbeiten Sie mit Ihrem Schwager an Projekten?",
+    "answerDe": "Gelegentlich, mein Schwager und ich besprechen technische Themen zusammen.",
+    "questionEn": "Do you work on projects with your brother-in-law?",
+    "answerEn": "Occasionally, my brother-in-law and I discuss technical topics together."
+  },
+  {
+    "no": 18,
+    "relationDe": "Schwaegerin",
+    "relationEn": "sister-in-law",
+    "category": "in-laws",
+    "questionDe": "Wie ist Ihre Beziehung zu Ihrer Schwaegerin?",
+    "answerDe": "Meine Schwaegerin ist sehr freundlich und wir verstehen uns gut.",
+    "questionEn": "How is your relationship with your sister-in-law?",
+    "answerEn": "My sister-in-law is very kind, and we get along well."
+  },
+  {
+    "no": 19,
+    "relationDe": "Neffe",
+    "relationEn": "nephew",
+    "category": "next generation",
+    "questionDe": "Was machen Sie gern mit Ihrem Neffen?",
+    "answerDe": "Ich spiele gern mit meinem Neffen und erklaere ihm einfache technische Ideen.",
+    "questionEn": "What do you like to do with your nephew?",
+    "answerEn": "I enjoy playing with my nephew and explaining simple technical ideas to him."
+  },
+  {
+    "no": 20,
+    "relationDe": "Nichte",
+    "relationEn": "niece",
+    "category": "next generation",
+    "questionDe": "Wie verbringen Sie Zeit mit Ihrer Nichte?",
+    "answerDe": "Ich lese mit meiner Nichte und wir machen kreative Aufgaben zusammen.",
+    "questionEn": "How do you spend time with your niece?",
+    "answerEn": "I read with my niece, and we do creative tasks together."
+  }
+]
