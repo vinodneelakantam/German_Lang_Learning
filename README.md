@@ -1,138 +1,168 @@
-# SprichDeutsch - English <-> German Trainer
+# SprichDeutsch - German Language Learning Platform
 
-A browser-based German learning app for chapter-wise listening, role-play, and grammar practice.
+[![HTML5](https://img.shields.io/badge/HTML5-E34F26?style=flat-square&logo=html5&logoColor=white)](https://developer.mozilla.org/en-US/docs/Web/HTML)
+[![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?style=flat-square&logo=javascript&logoColor=black)](https://developer.mozilla.org/en-US/docs/Web/JavaScript)
+[![CSS3](https://img.shields.io/badge/CSS3-1572B6?style=flat-square&logo=css3&logoColor=white)](https://developer.mozilla.org/en-US/docs/Web/CSS)
+[![GitHub Pages](https://img.shields.io/badge/GitHub%20Pages-222222?style=flat-square&logo=githubpages&logoColor=white)](https://vinodneelakantam.github.io/German_Lang_Learning/)
 
-Live site:
-https://vinodneelakantam.github.io/German_Lang_Learning/
+A browser-based, interactive German language learning resource featuring voice-assisted listening chapters, grammar rules with practice drills, and dedicated job interview preparation modules.
 
-## Current Contents
+---
 
-The repository currently includes:
+## 🌐 Live Site
 
-1. Home chapter selector page: index.html
-2. 8 listening chapters: Listening/chapter-01 to Listening/chapter-08
-3. 2 grammar chapters: Grammar/chapter-08 and Grammar/chapter-09
-4. Interview intro resume chapter hub: Germ_Intro_Resume/index.html
-5. Shared playback and rendering engine: assets/chapter.js
-6. Shared styling: assets/app.css
+Experience the live application deployed on GitHub Pages:
 
-## Listening Chapters
+🔗 **[https://vinodneelakantam.github.io/German_Lang_Learning/](https://vinodneelakantam.github.io/German_Lang_Learning/)**
 
-1. Listening 01: Core Basics
-2. Listening 02: Airport and Conversations
-3. Listening 03: Housing and Utilities
-4. Listening 04: Work and Jobs
-5. Listening 05: Health and Medical
-6. Listening 06: Transport and Commuting
-7. Listening 07: Role Play Scenarios
-8. Listening 08: German to German Basics (German-only role plays)
+---
 
-## Grammar Chapters
+## 📚 Content & Features Overview
 
-1. Grammar 08: Word Conjugation (Present Tense)
-2. Grammar 09: der die das (Article + Noun)
+The platform is structured into three main learning modules:
 
-Grammar 08 currently covers:
+### 1. 🎧 Listening & Conversation Chapters
+Dedicated chapter pages with interactive text-to-speech audio, role-play dialogues, and vocabulary:
+- **Listening 01: Core Basics** – Greetings, time, numbers, question words, and everyday connectors.
+- **Listening 02: Airport and Conversations** – Airport travel scenarios and practical conversation sentence structures.
+- **Listening 03: Housing and Utilities** – Apartment hunting, tenancy terms, utilities, and daily household phrasing.
+- **Listening 04: Work and Jobs** – Employment vocabulary, job applications, and workplace communication.
+- **Listening 05: Health and Medical** – Doctor visits, pharmacy inquiries, symptoms, and medical consultation dialogues.
+- **Listening 06: Transport and Commuting** – Public transit (U-Bahn/S-Bahn/Bus), directions, ticketing, and commuting phrases.
+- **Listening 07: Role Play Scenarios** – Practical situational dialogues (supermarket shopping, job center appointments, doctor visits, and more).
+- **Listening 08: German to German Basics** – German-only dialogues across 10 everyday topics (*Alltagsthemen*) for immersion.
 
-1. Core formula for regular present-tense verb endings
-2. Pronoun and ending mapping
-3. Early spelling rules (-t/-d stems, s/ss/x/z endings, -eln verbs)
-4. High-frequency regular verb conjugation table
-5. Stem-changing and irregular essentials (for common verbs)
-6. Practice drill with answer key
+### 2. 📖 Grammar & Structure Chapters
+Pattern-based grammar explanations with sentence frames and practice drills with answer keys:
+- **Grammar 08: Word Conjugation (Present Tense)**:
+  - Core conjugation formulas for regular present-tense verbs.
+  - Pronoun and ending mappings.
+  - Special stem rules (verbs ending in *-t/-d*, *-s/-ss/-x/-z*, and *-eln*).
+  - High-frequency regular verb tables and common stem-changing/irregular essentials.
+  - Interactive practice drills with revealable answers.
+- **Grammar 09: der / die / das (Article + Noun Mastery)**:
+  - Gender identification rules and noun ending pattern hints.
+  - High-frequency noun bank with 220+ curated nouns categorized by article (*der*, *die*, *das*).
+  - Sentence frames for fast conversational usage.
+  - Minimal pairs awareness (same spelling with different gender and meaning).
+  - Practice drills with answer keys.
 
-Grammar 09 currently covers:
+### 3. 💼 Interview & Resume Preparation Hub (`Germ_Intro_Resume/`)
+Specialized modules tailored for German technical job interview preparation:
+- **Chapter 1: Intro Script** – 180-second German self-introduction script with sentence-by-sentence voice playback and speech recording practice.
+- **Chapter 2: Company Q&A** – Structured German answers to common interview and company questions.
+- **Chapter 3: Experience Walkthrough** – Role-by-role resume and engineering experience walkthrough in German.
+- **Chapter 4: 100 Regelmäßige Verben** – Reference table and pronunciation of 100 essential regular German verbs.
+- **Chapter 5: 100 Unregelmäßige Verben** – Interactive irregular verb guide with present, past (*Präteritum*), and perfect/future examples.
+- **Chapter 6: Modalverben im Interview** – Modal verb structures (*können*, *müssen*, *dürfen*, *wollen*, *sollen*, *möchten*) applied to professional interview settings.
+- **Chapter 7: Doppelkonnektoren Q&A** – Interview answers using two-part connectors (*entweder...oder*, *sowohl...als auch*, *weder...noch*, *nicht nur...sondern auch*, *zwar...aber*).
+- **Chapter 8: Familienbeziehungen im Interview** – Visual family tree and interactive family relations speaking practice.
 
-1. Core article + noun learning method
-2. Pattern hints by noun endings
-3. High-frequency noun bank by article (220+ nouns total across der/die/das)
-4. Sentence frames for fast speaking
-5. Minimal pair awareness (same form, different gender/meaning)
-6. Practice drill with answer key
+---
 
-## Playback and Practice Features
+## ⚡ Interactive Audio & Playback Features
 
-1. Click-to-speak per table cell using browser speech synthesis
-2. Playback controls: Play/Resume, Pause, Stop
-3. Speed control in UI: 0.5, 1.0, 1.5
-4. Auto-Play-Next across categories in a chapter
-5. Cross-chapter autoplay for listening chapters 01 to 08 (with rate preserved in URL params)
-6. Role-play playback support for:
-   - two-column bilingual lines
-   - speaker-text German-only mode with speaker-based voice hints
-7. Active row highlighting and playback status updates while audio runs
+- **Browser Speech Synthesis**: Built-in Web Speech API integration for natural German pronunciation. Click any word or phrase to listen.
+- **Speed Control**: Adjust playback rate dynamically (Slow `0.5x`, Normal `1.0x`, Fast `1.5x`).
+- **Continuous Autoplay**: Auto-play through categories and seamless cross-chapter autoplay progression via URL query parameters (`autoplay=1&rate=1.0`).
+- **Speech Recognition / Recording**: Voice recording support in interview modules for self-evaluation and speaking practice.
+- **Visual Feedback**: Real-time row highlighting and playback status indicator during audio playback.
 
-## Playback Progression
+---
 
-When Auto-Play-Next is enabled, playback can continue from the current listening chapter to the next chapter in sequence using URL parameters.
+## 🛠️ Tech Stack
 
-Supported URL parameters:
+- **Frontend**: HTML5, CSS3 (Modern Flexbox/Grid layouts, Responsive design), Vanilla JavaScript (ES6+).
+- **APIs**: Web Speech API (`SpeechSynthesis` & `SpeechRecognition`).
+- **Data**: Client-side JSON datasets for verbs and Q&A.
+- **Hosting**: GitHub Pages (Static site, zero build tooling or external runtime dependencies required).
 
-1. autoplay=1
-2. rate=<number>
+---
 
-## Project Structure
+## 🚀 How to Run Locally
 
-```
-.
-|- index.html
-|- README.md
-|- assets/
-|  |- app.css
-|  |- chapter.js
-|- Germ_Intro_Resume/
-|  |- index.html
-|  |- chapter-intro.html
-|  |- chapter-company-qa.html
-|  |- chapter-experience.html
-|  |- chapter-regular-verbs.html
-|  |- chapter-irregular-verbs.html
-|  |- chapter-modal-verbs.html
-|  |- chapter-doppelkonnektoren-qa.html
-|  |- chapter-family-relations.html
-|  |- app.js
-|  |- voice-playback.js
-|  |- styles.css
-|  |- data/
-|     |- regular-verbs.json
-|     |- irregular-verbs.json
-|     |- modal-verbs.json
-|     |- doppelkonnektoren-qa.json
-|     |- family-relations.json
-|- Grammar/
-|  |- chapter-08-word-conjugation.html
-|  |- chapter-09-articles-der-die-das.html
-|- Listening/
-|  |- chapter-01-core-basics.html
-|  |- chapter-02-airport-and-conversations.html
-|  |- chapter-03-housing-and-utilities.html
-|  |- chapter-04-work-and-jobs.html
-|  |- chapter-05-health-and-medical.html
-|  |- chapter-06-transport-and-commuting.html
-|  |- chapter-07-role-play-scenarios.html
-|  |- chapter-08-german-only-topics.html
+Because the project uses standard web technologies, no build step or package manager installation is needed.
+
+### Option 1: Open Directly in Browser
+Open `index.html` directly in any modern web browser:
+```bash
+# On macOS
+open index.html
+
+# On Linux
+xdg-open index.html
+
+# On Windows
+start index.html
 ```
 
-## Run Locally
-
-No build step is required.
-
-1. Clone the repository:
+### Option 2: Run a Local HTTP Server (Recommended)
+Running via a local web server is recommended for full functionality (especially for the JSON-backed data chapters in the interview hub):
 
 ```bash
+# Clone the repository
 git clone https://github.com/vinodneelakantam/German_Lang_Learning.git
-```
-
-2. Open index.html directly in a modern browser.
-
-Optional local server:
-
-```bash
 cd German_Lang_Learning
+
+# Start a lightweight Python HTTP server
 python3 -m http.server 8000
 ```
 
-Then open http://localhost:8000
+Then open your browser and navigate to:
+```
+http://localhost:8000/
+```
 
-For best speech synthesis voice availability, use an up-to-date Chrome or Edge browser.
+> **Note on Audio:** For best speech synthesis and speech recognition performance, use an up-to-date Chromium-based browser (Google Chrome or Microsoft Edge).
+
+---
+
+## 📁 Repository Structure
+
+```
+German_Lang_Learning/
+├── index.html                           # Main landing page & chapter navigator
+├── README.md                            # Project documentation
+├── assets/
+│   ├── app.css                          # Shared stylesheet
+│   └── chapter.js                       # Audio playback and autoplay engine
+├── Grammar/
+│   ├── chapter-08-word-conjugation.html # Verb conjugation patterns & drills
+│   └── chapter-09-articles-der-die-das.html # der/die/das noun bank & rules
+├── Listening/
+│   ├── chapter-01-core-basics.html      # Greetings, numbers, connectors
+│   ├── chapter-02-airport-and-conversations.html # Travel & airport dialogues
+│   ├── chapter-03-housing-and-utilities.html     # Living & tenancy vocabulary
+│   ├── chapter-04-work-and-jobs.html    # Employment & workplace phrases
+│   ├── chapter-05-health-and-medical.html        # Medical & pharmacy dialogues
+│   ├── chapter-06-transport-and-commuting.html   # Commute & transit practice
+│   ├── chapter-07-role-play-scenarios.html       # Daily practical role-plays
+│   └── chapter-08-german-only-topics.html        # German-only immersion topics
+└── Germ_Intro_Resume/
+    ├── index.html                       # Interview module chapter hub
+    ├── styles.css                       # Interview hub stylesheet
+    ├── app.js                           # Interview hub interactive logic
+    ├── voice-playback.js                # Speech synthesis & recording logic
+    ├── chapter-intro.html               # 180-second self-introduction
+    ├── chapter-company-qa.html          # Company-specific Q&A
+    ├── chapter-experience.html          # Engineering experience walkthrough
+    ├── chapter-regular-verbs.html       # 100 regular verbs
+    ├── chapter-irregular-verbs.html     # 100 irregular verbs
+    ├── chapter-modal-verbs.html         # Modal verbs in interviews
+    ├── chapter-doppelkonnektoren-qa.html # Two-part connectors Q&A
+    ├── chapter-family-relations.html    # Family tree & relationships
+    └── data/                            # JSON datasets for verbs & Q&A
+        ├── regular-verbs.json
+        ├── irregular-verbs.json
+        ├── modal-verbs.json
+        ├── doppelkonnektoren-qa.json
+        └── family-relations.json
+```
+
+---
+
+## 👤 Author
+
+**Vinod Kumar Neelakantam**
+- LinkedIn: [linkedin.com/in/vinodneelakantam](https://www.linkedin.com/in/vinodneelakantam/)
 
